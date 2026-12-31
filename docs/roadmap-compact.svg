@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="510" viewBox="0 0 390 510"
+     role="img" aria-labelledby="title description">
+  <title id="title">Fiducial product areas by priority</title>
+  <desc id="description">P0 is the highest priority. Three P0 initiatives concern verification and release decisions. The fourth is about reducing prompt size. Writing and editing proposals have no assigned priority yet.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; font-size: 15px; fill: #f2f4f8 }
+    .heading { font-size: 16px; font-weight: 700 }
+    .axis { font-size: 14px; font-weight: 700; fill: #c8d0db }
+    .note { font-size: 14px; fill: #c8d0db }
+    .ref { font-size: 14px; fill: currentColor }
+    .delivery { color: #8cc6ff }
+    .verification { color: #ffb575 }
+    .writing { color: #7cddbc }
+    .adoption { color: #ff9eb4 }
+    .rules { color: #c5abff }
+    .band { fill: currentColor; fill-opacity: .105 }
+    .edge { fill: currentColor }
+    .unranked { fill: none; stroke: currentColor; stroke-opacity: .65; stroke-dasharray: 5 4 }
+  </style>
+  <rect width="390" height="510" rx="10" fill="#141a22"/>
+  <path d="M10 104H380 M10 248H380 M10 350H380 M10 406H380 M10 462H380" stroke="#38414b"/>
+  <g class="delivery">
+    <text class="heading" x="11" y="20">Project definition and delivery</text>
+    <g transform="translate(0 27)">
+      <text class="axis" x="11" y="16">P1</text>
+      <rect class="band" x="40" width="339" height="43" rx="3"/>
+      <rect class="edge" x="40" width="3" height="43"/>
+      <text x="51" y="16">Guide first-time spec writers <tspan class="ref">#373</tspan></text>
+      <text x="51" y="36">Try writing specs and tests first <tspan class="ref">#460</tspan></text>
+    </g>
+    <g transform="translate(0 74)">
+      <text class="axis" x="11" y="16">P2</text>
+      <rect class="band" x="40" width="339" height="23" rx="3"/>
+      <rect class="edge" x="40" width="3" height="23"/>
+      <text x="51" y="16">Compare product goals with outcomes <tspan class="ref">#462</tspan></text>
+    </g>
+  </g>
+  <g class="verification">
+    <text class="heading" x="11" y="124">Verification and release decisions</text>
+    <g transform="translate(0 131)">
+      <text class="axis" x="11" y="16">P0</text>
+      <rect class="band" x="40" width="339" height="63" rx="3"/>
+      <rect class="edge" x="40" width="3" height="63"/>
+      <text x="51" y="16">Automate release assessments <tspan class="ref">#457</tspan></text>
+      <text x="51" y="36">Match verification to risk <tspan class="ref">#430</tspan></text>
+      <text x="51" y="56">Test lower-cost models for review <tspan class="ref">#431</tspan></text>
+    </g>
+    <g transform="translate(0 198)">
+      <text class="axis" x="11" y="16">P1</text>
+      <rect class="band" x="40" width="339" height="43" rx="3"/>
+      <rect class="edge" x="40" width="3" height="43"/>
+      <text x="51" y="16">Learn from production results <tspan class="ref">#458</tspan></text>
+      <text x="51" y="36">Configure release authority by project <tspan class="ref">#459</tspan></text>
+    </g>
+  </g>
+  <g class="writing">
+    <text class="heading" x="11" y="268">Writing and editing</text>
+    <text class="note" x="378" y="268" text-anchor="end">Priority not set</text>
+    <rect class="unranked" x="11" y="275" width="368" height="69" rx="4"/>
+    <text x="22" y="293">Share an author profile across roles <tspan class="ref">#355</tspan></text>
+    <text x="22" y="313">Create profiles from samples <tspan class="ref">#356</tspan></text>
+    <text x="22" y="333">Refine profiles from edits <tspan class="ref">#357</tspan></text>
+  </g>
+  <g class="adoption">
+    <text class="heading" x="11" y="369">Adoption and integration</text>
+    <g transform="translate(0 376)">
+      <text class="axis" x="11" y="16">P2</text>
+      <rect class="band" x="40" width="339" height="23" rx="3"/>
+      <rect class="edge" x="40" width="3" height="23"/>
+      <text x="51" y="16">Support projects across repositories <tspan class="ref">#461</tspan></text>
+    </g>
+  </g>
+  <g class="rules">
+    <text class="heading" x="11" y="425">Rule authoring and distribution</text>
+    <g transform="translate(0 432)">
+      <text class="axis" x="11" y="16">P0</text>
+      <rect class="band" x="40" width="339" height="23" rx="3"/>
+      <rect class="edge" x="40" width="3" height="23"/>
+      <text x="51" y="16">Shorten prompts without losing meaning <tspan class="ref">#464</tspan></text>
+    </g>
+  </g>
+  <g color="#c8d0db">
+    <text class="note" x="11" y="481"><tspan class="axis">P1 · All areas</tspan><tspan x="110">Measure benefits and overhead</tspan> <tspan class="ref">#372</tspan></text>
+    <text class="note" x="11" y="500"><tspan class="axis">Deferred</tspan><tspan x="110">Pilot with few tests or specs</tspan> <tspan class="ref">#463</tspan></text>
+  </g>
+</svg>
