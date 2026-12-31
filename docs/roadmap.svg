@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="544" viewBox="0 0 960 544"
+     role="img" aria-labelledby="title description">
+  <title id="title">Fiducial product areas by priority</title>
+  <desc id="description">P0 is the highest priority. Three P0 initiatives concern verification and release decisions. The fourth is about reducing prompt size. Writing and editing proposals have no assigned priority yet.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; font-size: 16px; fill: #f2f4f8 }
+    .heading { font-size: 18px; font-weight: 700 }
+    .axis { font-size: 15px; font-weight: 700; fill: #c8d0db }
+    .note { font-size: 15px; fill: #c8d0db }
+    .ref { font-size: 14px; fill: currentColor }
+    .delivery { color: #8cc6ff }
+    .verification { color: #ffb575 }
+    .writing { color: #7cddbc }
+    .adoption { color: #ff9eb4 }
+    .rules { color: #c5abff }
+    .band { fill: currentColor; fill-opacity: .105 }
+    .edge { fill: currentColor }
+    .unranked { fill: none; stroke: currentColor; stroke-opacity: .65; stroke-dasharray: 5 4 }
+  </style>
+  <rect width="960" height="544" rx="10" fill="#141a22"/>
+  <path d="M16 40H944 M16 146H944 M16 291H944 M16 359H944 M16 421H944 M16 483H944" stroke="#38414b"/>
+  <g>
+    <text class="axis" x="18" y="26">Product area</text>
+    <text class="axis" x="219" y="26">P0 · Highest priority</text>
+    <text class="axis" x="466" y="26">P1</text>
+    <text class="axis" x="713" y="26">P2</text>
+  </g>
+  <g class="delivery">
+    <text class="heading" x="18" y="88">Project definition<tspan x="18" dy="21">and delivery</tspan></text>
+    <g transform="translate(462 47)">
+      <rect class="band" width="235" height="44" rx="4"/>
+      <rect class="edge" width="3" height="44"/>
+      <text x="12" y="18">Guide first-time<tspan x="12" dy="18">spec writers <tspan class="ref">#373</tspan></tspan></text>
+    </g>
+    <g transform="translate(462 96)">
+      <rect class="band" width="235" height="44" rx="4"/>
+      <rect class="edge" width="3" height="44"/>
+      <text x="12" y="18">Try writing specs<tspan x="12" dy="18">and tests first <tspan class="ref">#460</tspan></tspan></text>
+    </g>
+    <g transform="translate(709 71)">
+      <rect class="band" width="235" height="44" rx="4"/>
+      <rect class="edge" width="3" height="44"/>
+      <text x="12" y="18">Compare product goals<tspan x="12" dy="18">with actual outcomes <tspan class="ref">#462</tspan></tspan></text>
+    </g>
+  </g>
+  <g class="verification">
+    <text class="heading" x="18" y="213">Verification and<tspan x="18" dy="21">release decisions</tspan></text>
+    <g transform="translate(215 155)">
+      <rect class="band" width="235" height="44" rx="4"/>
+      <rect class="edge" width="3" height="44"/>
+      <text x="12" y="18">Automate release<tspan x="12" dy="18">assessments <tspan class="ref">#457</tspan></tspan></text>
+    </g>
+    <g transform="translate(215 204)">
+      <rect class="band" width="235" height="29" rx="4"/>
+      <rect class="edge" width="3" height="29"/>
+      <text x="12" y="20">Match verification to risk <tspan class="ref">#430</tspan></text>
+    </g>
+    <g transform="translate(215 238)">
+      <rect class="band" width="235" height="44" rx="4"/>
+      <rect class="edge" width="3" height="44"/>
+      <text x="12" y="18">Test lower-cost models<tspan x="12" dy="18">for review <tspan class="ref">#431</tspan></tspan></text>
+    </g>
+    <g transform="translate(462 172)">
+      <rect class="band" width="235" height="44" rx="4"/>
+      <rect class="edge" width="3" height="44"/>
+      <text x="12" y="18">Learn from<tspan x="12" dy="18">production results <tspan class="ref">#458</tspan></tspan></text>
+    </g>
+    <g transform="translate(462 221)">
+      <rect class="band" width="235" height="44" rx="4"/>
+      <rect class="edge" width="3" height="44"/>
+      <text x="12" y="18">Configure release<tspan x="12" dy="18">authority by project <tspan class="ref">#459</tspan></tspan></text>
+    </g>
+  </g>
+  <g class="writing">
+    <text class="heading" x="18" y="320">Writing and editing</text>
+    <text class="note" x="18" y="341">Priority not set</text>
+    <rect class="unranked" x="215" y="301" width="729" height="48" rx="5"/>
+    <text x="227" y="321">Share an author profile<tspan x="227" dy="19">across roles <tspan class="ref">#355</tspan></tspan></text>
+    <text x="474" y="321">Create profiles<tspan x="474" dy="19">from samples <tspan class="ref">#356</tspan></tspan></text>
+    <text x="721" y="321">Refine profiles<tspan x="721" dy="19">from edits <tspan class="ref">#357</tspan></tspan></text>
+  </g>
+  <g class="adoption">
+    <text class="heading" x="18" y="385">Adoption and<tspan x="18" dy="21">integration</tspan></text>
+    <g transform="translate(709 368)">
+      <rect class="band" width="235" height="44" rx="4"/>
+      <rect class="edge" width="3" height="44"/>
+      <text x="12" y="18">Support projects across<tspan x="12" dy="18">repository boundaries <tspan class="ref">#461</tspan></tspan></text>
+    </g>
+  </g>
+  <g class="rules">
+    <text class="heading" x="18" y="447">Rule authoring<tspan x="18" dy="21">and distribution</tspan></text>
+    <g transform="translate(215 430)">
+      <rect class="band" width="235" height="44" rx="4"/>
+      <rect class="edge" width="3" height="44"/>
+      <text x="12" y="18">Shorten agent prompts<tspan x="12" dy="18">without losing meaning <tspan class="ref">#464</tspan></tspan></text>
+    </g>
+  </g>
+  <g color="#c8d0db">
+    <text class="axis" x="18" y="507">Across all areas · P1</text>
+    <text class="note" x="218" y="507">Measure Fiducial’s benefits and overhead <tspan class="ref">#372</tspan></text>
+    <text class="axis" x="18" y="530">Deferred</text>
+    <text class="note" x="218" y="530">Pilot adoption on an existing codebase with few tests or specs <tspan class="ref">#463</tspan></text>
+  </g>
+</svg>

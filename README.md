@@ -1,5 +1,7 @@
 # Fiducial
 
+[**Roadmap**](ROADMAP.md#fiducial-roadmap) · [Issues](https://github.com/davepierceops/fiducial/issues) · [Milestones](https://github.com/davepierceops/fiducial/milestones)
+
 Fiducial gives agents the context and evidence standards a harness cannot
 supply: human intent, an approved spec, review, consequential gates, a decision
 log, and retros. The harness runs sessions, tools, and subagents. Fiducial's
@@ -10,8 +12,14 @@ The central question is what a claim establishes. A passing parser test
 supports the parser's contract. It does not establish that a live service
 accepted credentials. Reports carry the evidence class, the verification
 boundary, the remaining gap, and the check that would close it. Independent
-review examines both the work and that evidence chain. Humans own intent,
-risk decisions, and consequential approval.
+review examines both the work and that evidence chain. Humans own intent
+and risk decisions.
+
+**Your team sets Fiducial's authority for each repository.** For example,
+you might treat a [release recommendation](process/release.md) as advice in
+one repository and require a favorable recommendation before deployment in
+another. In either case, [consequential changes](rules/R0535.md) require
+[explicit human approval](rules/R0534.md) before release.
 
 ## Adopt into a repository
 
@@ -120,5 +128,4 @@ is retired with its successor recorded. Send other improvements by PR.
 
 The tests establish tool behavior. Fiducial's comparative effect on agent
 outcomes, human effort, cost, and context overhead remains unestablished.
-See [current issues](https://github.com/davepierceops/fiducial/issues) and the
-[license](LICENSE).
+See the [license](LICENSE).
