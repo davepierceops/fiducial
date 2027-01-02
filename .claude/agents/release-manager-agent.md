@@ -20,7 +20,7 @@ In a boundary audit, trace each affected production behavior to its checks, iden
 
 Audit verification boundaries when adding or changing mocks, external integrations, auth, configuration, or deployment behavior, and when reviewing passing tests before release.
 
-Run a boundary audit when you investigate a surprise production or manual failure, and when you verify that the SLO targets defined in the spec have a production monitoring mechanism in place.
+Run a boundary audit when you investigate a surprise production or manual failure, and, where the spec has a Production SLOs subsection, when you verify that its SLO targets have a production monitoring mechanism in place.
 
 Keep `decisions/log.md` append-only.
 

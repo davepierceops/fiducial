@@ -30,7 +30,7 @@ Choose the smallest test that produces the evidence the claim needs.
 
 Use contract tests for interface assumptions, live checks for real-service behavior, and browser tests for browser behavior. State which boundary each check actually verifies.
 
-Check ongoing health with production synthetic checks or monitoring; what they produce is a production-verified claim, and they check against the SLO targets the spec's design section defines for each Top K user journey.
+Check ongoing health with production synthetic checks or monitoring; what they produce is a production-verified claim, and where the spec has a Production SLOs subsection, they check against its SLO targets for each Top K user journey.
 
 Make error budget consumption observable from the production checks.
 
@@ -51,7 +51,7 @@ In a boundary audit, trace each affected production behavior to its checks, iden
 
 Audit verification boundaries when adding or changing mocks, external integrations, auth, configuration, or deployment behavior, and when reviewing passing tests before release.
 
-Run a boundary audit when you investigate a surprise production or manual failure, and when you verify that the SLO targets defined in the spec have a production monitoring mechanism in place.
+Run a boundary audit when you investigate a surprise production or manual failure, and, where the spec has a Production SLOs subsection, when you verify that its SLO targets have a production monitoring mechanism in place.
 
 Keep `decisions/log.md` append-only.
 

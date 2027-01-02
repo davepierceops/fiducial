@@ -20,7 +20,7 @@ Choose the smallest test that produces the evidence the claim needs.
 
 Use contract tests for interface assumptions, live checks for real-service behavior, and browser tests for browser behavior. State which boundary each check actually verifies.
 
-Check ongoing health with production synthetic checks or monitoring; what they produce is a production-verified claim, and they check against the SLO targets the spec's design section defines for each Top K user journey.
+Check ongoing health with production synthetic checks or monitoring; what they produce is a production-verified claim, and where the spec has a Production SLOs subsection, they check against its SLO targets for each Top K user journey.
 
 Make error budget consumption observable from the production checks.
 

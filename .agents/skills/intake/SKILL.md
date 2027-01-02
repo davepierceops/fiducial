@@ -25,15 +25,15 @@ The intake steps below apply to chief-of-staff and context-quality-reviewer in s
    Reviewer subagent, using the rubric cited above and the separation in
    [R0462]. For a process delta, use the process read and sign-off path
    [R1270]. The reviewer writes the artifact in
-   `process/review-artifact.md`'s form.
+   $review-artifact (.agents/skills/review-artifact/SKILL.md)'s form.
 4. **Disposition.** Bring the proposal and artifact to the human for any
    outstanding ruling [R0166]. Apply the review dispositions in
-   `process/change-flow.md`. Record each intake in its review
+   $change-flow (.agents/skills/change-flow/SKILL.md). Record each intake in its review
    artifact: the changes it lands, or the candidates refused and
    the rows against which they were refused.
 5. **Landing.** Commit the approved change and its intake artifact on the
    intake branch, push plainly, and open the pull request. At merge, the
-   decision session appends the ruling by `process/decision-log.md`; report
+   decision session appends the ruling by $decision-log (.agents/skills/decision-log/SKILL.md); report
    the landed changes or refusal with the read-back evidence [R0172].
 
 Provenance: DEC-001300, DEC-001320; R0944, R0934; retained judgment cited above.

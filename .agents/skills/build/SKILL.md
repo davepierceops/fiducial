@@ -7,8 +7,8 @@ description: "Take a unit of work from the spec read through implementation, rev
 
 Take a unit of work from the spec read through implementation, review, and
 release.
-Use `process/change-flow.md` for the delta's close and
-`process/review-artifact.md` for its review record.
+Use $change-flow (.agents/skills/change-flow/SKILL.md) for the delta's close and
+$review-artifact (.agents/skills/review-artifact/SKILL.md) for its review record.
 
 Invoke the verification-checklists skill for applicable verification work, and
 pass that invocation explicitly to the relevant subagents; apply its role-specific
@@ -33,9 +33,9 @@ required approvals.
    subagents [R0462], using quality [R1048], skepticism [R1058, R0492],
    and the applicable continuity read [R1104, R1105]. Record each pass’s
    verdict under one overall verdict [R1414]; record a planned pass that did
-   not run and why [R1617]. Apply `process/change-flow.md`'s review dispositions.
+   not run and why [R1617]. Apply $change-flow (.agents/skills/change-flow/SKILL.md)'s review dispositions.
 6. **Merge.** Each pull request receives an agent review before merge.
-7. **Release.** Assemble `process/release.md`'s change package, including its
+7. **Release.** Assemble $release (.agents/skills/release/SKILL.md)'s change package, including its
    release-readiness section. A routine change may release on its evidence under standing
    authorization [R0535]. For a consequential change, use the gate skill for
    its `human-gate` issue and the human’s explicit go before release [R0534,

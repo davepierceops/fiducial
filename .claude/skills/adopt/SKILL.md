@@ -48,10 +48,12 @@ classification and authority are [R0534, R0535].
    human's response; it cannot supply that response. The first real Illuminait
    run uses this gate, with the report brought to the human before append.
 4. **Create/append.** After those rulings, run `python3 adopt.py apply STAGE
-   REVIEW_JSON APPROVAL_JSON`. It rechecks the inventory, writes missing files,
-   and replaces only owned material. Use `python3 adopt.py labels OWNER/REPO`
+   REVIEW_JSON APPROVAL_JSON`. It rechecks the inventory and refuses before writing
+   when a destination's type or access would block a planned write, delete or
+   create, or when it does not own an existing file it would write. Then it
+   writes missing files and replaces only owned material. Use `python3 adopt.py labels OWNER/REPO`
    to create missing `human-gate` and the four release-impact labels defined in
-   `process/verification-checklists.md`;
+   the verification-checklists skill (.claude/skills/verification-checklists/SKILL.md);
    existing label metadata is preserved. Read the labels back. The labels command
    touches GitHub, and is run only within the same authorization as installation.
    No command here commits, pushes, merges, applies infrastructure or destroys it.
@@ -65,13 +67,18 @@ classification and authority are [R0534, R0535].
    rerun. Append the adoption ruling to target `decisions/log.md` through
    `decision-log`; remove a superseded `.fiducial/` tree only when the human has
    explicitly approved its removal, recording the removed pin. Open the target's
-   own PR; retain a report copy in fiducial `reviews/`. Landing uses `release` and
+   own PR; retain a report copy in fiducial `adoptions/` (`reviews/` holds review
+   artifacts only). Landing uses `release` and
    the human's merge decision. Keep Claude Code loading **contract-verified**
    until the human opens a fresh session at that target and runs `/context`;
    give him a pasteable command block with the real target path and expected
    output: the repository's `CLAUDE.md` listed as a loaded instruction source.
    Record the observed line when supplied. Codex hook trust is also a live
    boundary; emitted files alone do not prove enforcement.
+   In the adoption record cite the latest `probe` report for this repository
+   and each harness under fiducial `adoptions/`, or state that none was run.
+   For each report give the Fiducial source SHA from its context marker or
+   “not shown” if hidden. The probed repository's HEAD is separate.
 
 ## Ownership and deterministic create/append
 
@@ -359,10 +366,20 @@ def apply(stage, review_path, approval_path):
     report_name = "docs/fiducial-adoption-" + plan["timestamp"] + ".md"
     report_path = safe(target, report_name)
     require(not plan["writes"] or not report_path.exists(), "report timestamp already used")
-    for name in plan["writes"]:
-        safe(target, name)
     if not plan["writes"]:
         return []
+    for name, item in [*plan["writes"].items(), (report_name, {"text": ""})]:
+        path = safe(target, name)
+        require(not path.is_dir(), name + " is a directory")
+        if path.exists() and item["text"] is not None:
+            require(os.access(path, os.W_OK), "no write permission on " + name)
+            require(os.geteuid() in (0, path.stat().st_uid), "not the owner of " + name)
+            continue
+        anchor = path.parent
+        while not anchor.exists():
+            anchor = anchor.parent
+        require(anchor.is_dir() and os.access(anchor, os.W_OK | os.X_OK),
+                "no write and search permission on " + str(anchor.relative_to(target) or ".") + " for " + name)
     report = ("# Fiducial adoption\n\nEvidence class: contract-verified. Claude Code /context and Codex hook trust: "
               "not live-verified by this procedure.\n\nChanged paths:\n\n" +
               "\n".join("- `" + n + "`" for n in sorted(plan["writes"])) +

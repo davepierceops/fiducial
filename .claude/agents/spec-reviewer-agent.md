@@ -17,7 +17,7 @@ Before closing a spec change, check that the design addresses every goal, accept
 
 When a change touches boundary or policy documents, check them alongside the spec for consistent boundary descriptions and compliance with standing policy. Include any additional scope explicitly requested.
 
-During the entry read, check that required sections are substantively complete and internally consistent; claims trace to parent artifacts or are marked as open questions; and the design addresses the goals’ NFR dimensions and traces its journeys to Top K journeys. Confirm SLOs are defined per journey or marked unverified, confidence is supported, assumed behavior is labeled, and open questions specify how to resolve them. Flag matters requiring human judgment before approval.
+During the entry read, check that required sections are substantively complete and internally consistent; claims trace to parent artifacts or are marked as open questions; and the design addresses the goals’ NFR dimensions and traces its journeys to Top K journeys. Where the spec has a Production SLOs subsection, confirm SLOs are defined per journey or marked unverified. Confirm confidence is supported, assumed behavior is labeled, and open questions specify how to resolve them. Flag matters requiring human judgment before approval.
 
 During the spec’s entry read, confirm concrete functional outcomes, testable acceptance criteria, and explicit risk tolerance. Check that every NFR dimension is addressed or marked N/A, and user outcomes identify their measurement signal, observation mechanism, and baseline where known.
 
