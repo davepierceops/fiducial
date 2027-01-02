@@ -42,3 +42,5 @@ Observed. A clean full-history clone of `c60855be6b1337b7291a7c9e4cbdef1c9b61a71
 Inferred. The evidence is sufficient for a publication decision within the disclosed limits. The candidate is ready for explicit approval. No claim of live installation behavior or approval is implied.
 
 Human gate — [#477](https://github.com/davepierceops/fiducial/issues/477) is pending for this revision. The human must explicitly approve publication before running the release command.
+
+[Independent release review](../../../reviews/release-package-readiness-20270102T012913Z.md) — ready for the human decision, with no new findings.
