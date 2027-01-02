@@ -1435,3 +1435,8 @@ Context: Read 1 (`reviews/probe-skill-read-20261124T190213Z.md`) returned change
 Date: 2027-01-01
 Decision: Dave approves the Dictation section of `process/voice.md` at `02171f4294eeee81652e338c05ac904eb52327c9` for merge in PR #473. It records his preference for preserving the wording, reasoning and perspective of a substantially complete telling, including returning to it when rewrites lose his voice.
 Context: The landing page retro in #472 prompted the change. The initial review in `reviews/voice-dictation-read-20270102T005432Z.md` identified instructions that belonged in rule rows. The revision expressed the preference in Dave’s register, and `reviews/voice-dictation-read-20270102T005503Z.md` closed the finding. Asked “Approve and merge?” for the reviewed revision, Dave answered “y”.
+
+## DEC-001990 — Clarify release authority, spec sections and probe evidence
+Date: 2027-01-01
+Decision: Dave approves the process changes on `intake/pre-release-clarifications` at `d108750afbd44714119b99ecf0e094efde8f683f` for merge. They carry DEC-001850 into the release instructions, distinguish optional production SLOs from required verification boundaries, and clarify probe paths, reporting and SHA attribution.
+Context: #364, #446 and selected findings from #450. The independent review in `reviews/intake-pre-release-clarifications-read-20270102T010347Z.md` found no issues in the prose or the four release-authority scenarios across the two role bundles. Dave answered “Yes, approve and merge” for that revision. Publication remains separate.
