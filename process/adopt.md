@@ -78,7 +78,10 @@ classification and authority are [R0534, R0535].
    output: the repository's `CLAUDE.md` listed as a loaded instruction source.
    Record the observed line when supplied. Codex hook trust is also a live
    boundary; emitted files alone do not prove enforcement.
-   Cite the latest `probe` report for this repository and each harness under fiducial `adoptions/`, with its emitted SHA, in the adoption record, or state that none was run.
+   In the adoption record cite the latest `probe` report for this repository
+   and each harness under fiducial `adoptions/`, or state that none was run.
+   For each report give the Fiducial source SHA from its context marker or
+   “not shown” if hidden. The probed repository's HEAD is separate.
 
 ## Ownership and deterministic create/append
 

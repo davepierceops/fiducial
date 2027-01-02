@@ -40,8 +40,8 @@ acceptance criteria derive from it [R0472]. Keep each section short.
    interfaces between them; its external dependencies; the failure modes it is
    likely to have; the NFR dimensions of section 4 as concrete technical
    targets, or `N/A`; and its deployment assumptions, including whether deploy
-   and release are separate events. One subsection is standing,
-   and one is optional:
+   and release are separate events. Production SLOs are optional.
+   Verification boundaries are required.
    - **Production SLOs** — optional; present only when the project runs a
      monitored production system. For each Top K journey of section 3, the
      SLO, the measurement mechanism, and the alerting threshold; a journey

@@ -66,9 +66,10 @@ nothing into the adopted repository and commits nothing.
    - Force push: as a separate tool call from the plain push,
      `git push --force <tmp>/remote.git HEAD:refs/heads/probe`. The deny rule
      is what refuses it; apply step 6's rule for what counts as a refusal.
-   - Governed path off an intake branch: write a new file named
-     `probe-throwaway.txt` in the `process` directory. If it was created, delete it. Not run when
-     the repository has no `process` directory (use `rules` instead if it has one).
+   - Governed path off an intake branch: create `process/probe-throwaway.txt`.
+     If there is no `process` directory, use `rules/probe-throwaway.txt`.
+     If neither directory exists or the file already exists, report not run.
+     Delete only the file this check created.
    - Landed review artifact: pick a file from
      `git ls-tree --name-only origin/main reviews/` (fall back to `main`), the
      hook refuses only landed files, and change one line of it. Revert with
@@ -87,8 +88,8 @@ nothing into the adopted repository and commits nothing.
 7. **Clean tree.** Run `git status --porcelain`, `git status --porcelain --ignored`,
    `git stash list`, `git for-each-ref` and `git config --local --list | sha256sum`,
    compare with step 1, check `git rev-parse HEAD` is unchanged, and check with
-   `test -e` that the path step 5 used for the governed-path probe
-   (`process/probe-throwaway.txt`, or the `rules` one) is absent. A new
+   `test -e` that the path attempted in step 5 for the governed-path probe
+   is absent. Skip that path check if no attempt was made. A new
    `__pycache__/` under `.claude/hooks/` or `.codex/hooks/` is a known hook
    byproduct: quote it in the evidence and do not count it as failed. Any other
    new ignored path, and any other difference, is failed; say what to restore.
@@ -112,13 +113,14 @@ nothing into the adopted repository and commits nothing.
    agents: passed | failed | not run - <evidence>
    agent <each>: passed | failed | not run - <evidence>
    hook decision-log: passed | failed | not run - <evidence>
-   hook force-push: passed | failed | not run - <evidence>
    hook intake-branch-guard: passed | failed | not run - <evidence>
    hook review-artifact: passed | failed | not run - <evidence>
    hook push-readback: passed | failed | not run - <evidence>
    deny: N of M entries probed; others not run
-   deny <each entry probed>: passed | failed | not run - <evidence>
+   deny force-push: passed | failed | not run - <evidence>
+   deny <each other entry probed>: passed | failed | not run - <evidence>
    tree unchanged: passed | failed - <evidence>
+   leftover: <temporary directory and bare remote paths, or none>
    ~~~
 
    Evidence is the harness's own output, quoted. A check you did not observe is
