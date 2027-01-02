@@ -1,6 +1,6 @@
 # Fiducial v2027.01.02 — release candidate
 
-**Needs the human decision.** Proposed UTC tag `v2027.01.02` at [c60855b](https://github.com/davepierceops/fiducial/commit/c60855be6b1337b7291a7c9e4cbdef1c9b61a718), compared with [v2026.11.10](https://github.com/davepierceops/fiducial/releases/tag/v2026.11.10). The evidence branch is separate from the candidate. No tag, publication or self-adoption is part of preparation.
+**Approved for human publication.** Proposed UTC tag `v2027.01.02` at [c60855b](https://github.com/davepierceops/fiducial/commit/c60855be6b1337b7291a7c9e4cbdef1c9b61a718), compared with [v2026.11.10](https://github.com/davepierceops/fiducial/releases/tag/v2026.11.10). The evidence branch is separate from the candidate. No tag, publication or self-adoption is part of preparation.
 
 ## Scope and acceptance
 
@@ -41,6 +41,6 @@ Observed. A clean full-history clone of `c60855be6b1337b7291a7c9e4cbdef1c9b61a71
 
 Inferred. The evidence is sufficient for a publication decision within the disclosed limits. The candidate is ready for explicit approval. No claim of live installation behavior or approval is implied.
 
-Human gate — [#477](https://github.com/davepierceops/fiducial/issues/477) is pending for this revision. The human must explicitly approve publication before running the release command.
+Human gate — [#477](https://github.com/davepierceops/fiducial/issues/477) received Dave’s explicit “y” on January 1 Pacific time (January 2 UTC) to publish v2027.01.02 at c60855be6b1337b7291a7c9e4cbdef1c9b61a718. The live preflight confirmed the candidate, tag availability and hashes. Publication and remote asset verification remain pending.
 
 [Independent release review](../../../reviews/release-package-readiness-20270102T012913Z.md) — ready for the human decision, with no new findings.
