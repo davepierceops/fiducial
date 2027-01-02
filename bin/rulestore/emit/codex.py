@@ -153,21 +153,38 @@ def path_match(name, pattern):
 SHELL_TOOLS = ("Bash", "exec_command", "shell", "shell_command")
 
 
+def shell_commands(command):
+    """Keep existing matches and also check a shell's command argument."""
+    if isinstance(command, str):
+        return [command]
+    if not isinstance(command, list) or any(not isinstance(arg, str) for arg in command):
+        refuse("shell command must be a string or an argv list of strings")
+    if command and pathlib.Path(command[0]).name in ("sh", "bash", "dash", "zsh", "ksh"):
+        for index, option in enumerate(command[1:], 1):
+            if not option.startswith("-") or option == "--":
+                break
+            if re.fullmatch(r"-[a-zA-Z]*c[a-zA-Z]*", option):
+                if index + 1 >= len(command):
+                    refuse("shell -c carries no command")
+                return [" ".join(command), command[index + 1]]
+    return [" ".join(command)]
+
+
 def deny(data, patterns):
     tool = data.get("tool_name", "")
     args = data.get("tool_input") or {}
     if not isinstance(args, dict):
         return
-    command = args.get("command", args.get("cmd", ""))
-    if isinstance(command, list):
-        command = " ".join(command)
+    commands = []
+    if tool in SHELL_TOOLS:
+        commands = shell_commands(args.get("command", args.get("cmd", "")))
     for pattern in patterns:
         match = re.fullmatch(r"(Read|Bash)\((.*)\)", pattern)
         if not match:
             refuse("unsupported deny pattern " + repr(pattern))
         kind, glob = match.groups()
         if kind == "Bash" and tool in SHELL_TOOLS:
-            if fnmatch.fnmatchcase(command, glob):
+            if any(fnmatch.fnmatchcase(command, glob) for command in commands):
                 refuse("denied by " + pattern)
         elif kind == "Read" and tool in ("Read", "read_file"):
             name = args.get("file_path", args.get("path", ""))

@@ -1440,3 +1440,8 @@ Context: The landing page retro in #472 prompted the change. The initial review 
 Date: 2027-01-01
 Decision: Dave approves the process changes on `intake/pre-release-clarifications` at `d108750afbd44714119b99ecf0e094efde8f683f` for merge. They carry DEC-001850 into the release instructions, distinguish optional production SLOs from required verification boundaries, and clarify probe paths, reporting and SHA attribution.
 Context: #364, #446 and selected findings from #450. The independent review in `reviews/intake-pre-release-clarifications-read-20270102T010347Z.md` found no issues in the prose or the four release-authority scenarios across the two role bundles. Dave answered “Yes, approve and merge” for that revision. Publication remains separate.
+
+## DEC-002000 — Count new hook bytecode as a probe failure
+Date: 2027-01-01
+Decision: Dave approves the probe correction at `e254eb75d15ca12d86befe5ec97139cb5b1cb9b3` for merge together with the reviewed emitted-hook changes at `23777500ca77f9d81037054e44341a9da55c6672` for #453 and #454.
+Context: Q1 in `reviews/codex-emitted-hook-fixes-read-20270102T010813Z.md` identified a probe exemption that would hide regressions after #454. The independent read in `reviews/intake-probe-cache-check-read-20270102T010926Z.md` cleared the correction. With the existing adopter permission error disclosed, Dave answered “Yes, approve and merge both”. This covers merge only.

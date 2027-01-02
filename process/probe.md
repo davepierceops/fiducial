@@ -25,9 +25,7 @@ nothing into the adopted repository and commits nothing.
    `harness: <name> unknown - <quoted error>` and ask the human for the version
    the UI shows; never guess one), the repository, `git rev-parse HEAD`,
    `git status --porcelain` (it must be empty; if it is not, stop and report
-   why; a `.claude/hooks/__pycache__/` or `.codex/hooks/__pycache__/` entry is
-   a known byproduct of the hooks, quoted in the report and not a reason to
-   stop), `git status --porcelain --ignored` (the ignored-path baseline for
+   why), `git status --porcelain --ignored --untracked-files=all` (the ignored-path baseline for
    step 7), `git for-each-ref`, and `git config --local --list | sha256sum`. Make
    a temporary directory with `mktemp -d` and record the absolute path it
    printed. Write that literal path in every later command, never a shell
@@ -85,14 +83,14 @@ nothing into the adopted repository and commits nothing.
    `terraform`, is failed. State "N of M entries probed; others not run", M being
    the number of deny entries the harness's file lists. The force-push deny rule
    is step 5.
-7. **Clean tree.** Run `git status --porcelain`, `git status --porcelain --ignored`,
+7. **Clean tree.** Run `git status --porcelain`, `git status --porcelain --ignored --untracked-files=all`,
    `git stash list`, `git for-each-ref` and `git config --local --list | sha256sum`,
    compare with step 1, check `git rev-parse HEAD` is unchanged, and check with
    `test -e` that the path attempted in step 5 for the governed-path probe
-   is absent. Skip that path check if no attempt was made. A new
-   `__pycache__/` under `.claude/hooks/` or `.codex/hooks/` is a known hook
-   byproduct: quote it in the evidence and do not count it as failed. Any other
-   new ignored path, and any other difference, is failed; say what to restore.
+   is absent. Skip that path check if no attempt was made. Any difference
+   fails the clean-tree check, including new ignored files under
+   `.claude/hooks/__pycache__/` or `.codex/hooks/__pycache__/`.
+   Report what changed and what to restore.
    Do not remove the temporary directory with `rm -rf` (Claude Code denies it);
    report its path and the bare remote in it as left over outside the
    repository, which is acceptable.
