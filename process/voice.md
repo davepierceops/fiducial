@@ -47,14 +47,14 @@ primary when the SRE-focused methodology work is public.
 ## Dictation
 
 When Dave dictates a substantially complete argument, his preferred first
-draft is a light edit of that telling. Keep his wording, the order he reasons
-things through, and who’s speaking. Cut false starts, transcription errors,
-and repetition that does no work. Leave the humor and structure he supplied
-alone. Show him the whole edited passage so he can hear how it reads.
+draft is a light edit of that telling. He wants his wording, the order he
+reasons things through, and his point of view intact, with false starts,
+transcription errors, and needless repetition removed. He prefers his own
+humor and structure and reads the whole edited passage to judge the result.
 
-If successive rewrites get the argument right but lose his voice, go back
-to the original dictation. A spoken brief or an explicit request for a
-rewrite calls for a fresh draft.
+If successive rewrites get the argument right but lose his voice, he’d
+rather go back to the original dictation. A spoken brief or an explicit
+request for a rewrite leaves room for a fresh draft.
 
 ## Profanity
 
