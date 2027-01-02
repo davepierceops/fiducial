@@ -4,426 +4,390 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Fiducial — The tests passed. What did they prove?</title>
-  <meta name="description" content="Fiducial gives AI coding agents a shared set of engineering rules. A separate agent checks the code and tests against your spec, so you can see what’s covered and what’s still at risk.">
+  <title>fiducial — Verification for AI-assisted development</title>
+  <meta name="description" content="fiducial is a set of engineering rules for AI coding agents. Develop the spec and tests together, then independently review what the work proves and what could still go wrong.">
   <link rel="canonical" href="https://davepierceops.github.io/fiducial/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Fiducial">
-  <meta property="og:title" content="Fiducial — The tests passed. What did they prove?">
-  <meta property="og:description" content="Fiducial gives AI coding agents a shared set of engineering rules. A separate agent checks the code and tests against your spec, so you can see what’s covered and what’s still at risk.">
+  <meta property="og:site_name" content="fiducial">
+  <meta property="og:title" content="fiducial — Verification for AI-assisted development">
+  <meta property="og:description" content="fiducial is a set of engineering rules for AI coding agents. Develop the spec and tests together, then independently review what the work proves and what could still go wrong.">
   <meta property="og:url" content="https://davepierceops.github.io/fiducial/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Fiducial — The tests passed. What did they prove?">
-  <meta name="twitter:description" content="Fiducial gives AI coding agents a shared set of engineering rules. A separate agent checks the code and tests against your spec, so you can see what’s covered and what’s still at risk.">
+  <meta name="twitter:title" content="fiducial — Verification for AI-assisted development">
+  <meta name="twitter:description" content="fiducial is a set of engineering rules for AI coding agents. Develop the spec and tests together, then independently review what the work proves and what could still go wrong.">
   <style>
-    :root {color-scheme:light dark;background:light-dark(#fcfdfd,#10161d)}
-    body {margin:0}
-    #fiducial-landing {
-      color-scheme:light dark;
-      --fp-paper:light-dark(#fcfdfd,#10161d);
-      --fp-sheet:light-dark(#ffffff,#18222e);
-      --fp-ink:light-dark(#152237,#f0f5fb);
-      --fp-copy:light-dark(#435469,#b5c2d1);
-      --fp-muted:light-dark(#53667c,#9aafc6);
-      --fp-line:light-dark(#6a8097,#8c9eb2);
-      --fp-pencil:light-dark(#bbc9d7,#415368);
-      --fp-edge:light-dark(#e6ecf3,#263445);
-      --fp-hair:light-dark(#d9e2ec,#2b3a4a);
-      --fp-faint:light-dark(#f2f6fa,#151e28);
-      --fp-blue:light-dark(#185fbe,#7ebaff);
-      --fp-amber:light-dark(#b1540d,#f4aa60);
-      --fp-green:light-dark(#06765c,#6dd8b4);
-      --fp-btn:light-dark(#145bc1,#85bcff);
-      --fp-on-btn:light-dark(#ffffff,#0b1b31);
-      --fp-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-      font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Arial,sans-serif;
-      background:var(--fp-paper);color:var(--fp-ink);font-size:15px;
-      line-height:1.48;position:relative;container-type:inline-size;isolation:isolate;
-      max-width:1440px;margin-inline:auto;
-      -webkit-font-smoothing:antialiased;
+    @font-face {
+      font-family: Lato;
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      src: url("lato-400.woff2") format("woff2");
     }
-    #fiducial-landing * {box-sizing:border-box}
-    #fiducial-landing :is(h1,h2,h3,p) {margin:0;font-family:inherit;color:inherit}
-    #fiducial-landing a {display:inline-flex;gap:7px;align-items:center;color:inherit;text-decoration:none;line-height:1.3}
-    #fiducial-landing :is(a,button) {transition:background-color .16s,color .16s,border-color .16s}
-    #fiducial-landing :is(a,button):focus-visible {outline:3px solid var(--fp-blue);outline-offset:4px}
-    #fiducial-landing button {cursor:pointer}
-    #fiducial-landing a:hover {color:var(--fp-blue)}
-    #fiducial-landing a svg {flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-    #fiducial-landing .fp-library {position:absolute;width:0;height:0;overflow:hidden}
-    #fiducial-landing .fl-frame {padding-inline:5.25cqi}
-    #fiducial-landing .fl-nav {display:flex;gap:20px;align-items:center;justify-content:space-between;min-height:68px;border-bottom:1px solid var(--fp-hair)}
-    #fiducial-landing .fl-brand {display:flex;gap:9px;align-items:center;font-size:23px;letter-spacing:-.048em;font-weight:665;line-height:1}
-    #fiducial-landing .fl-brand svg {width:32px;height:32px;color:var(--fp-blue)}
-    #fiducial-landing .fl-links {display:flex;align-items:center;gap:clamp(16px,3cqi,34px);font-size:13.5px;letter-spacing:-.01em;font-weight:500}
-    #fiducial-landing .fl-links a {min-height:44px}
-    #fiducial-landing .fl-links .fl-source {border:1px solid var(--fp-pencil);border-radius:7px;padding:0 13px;min-height:34px}
-    #fiducial-landing .fl-source:hover {border-color:var(--fp-blue)}
-    #fiducial-landing .fl-hero {position:relative;display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);align-items:center;gap:1.5cqi;padding-block:clamp(24px,3cqi,45px);border-bottom:1px solid var(--fp-hair)}
-    #fiducial-landing .fl-intro {padding-block:14px;position:relative;z-index:1}
-    #fiducial-landing .fl-kicker {display:flex;align-items:center;gap:10px;color:var(--fp-blue);font-family:var(--fp-mono);font-size:clamp(10.5px,1.14cqi,12px);font-weight:550;line-height:1.45;letter-spacing:.095em;text-transform:uppercase}
-    #fiducial-landing .fl-kicker::before {content:"";width:22px;height:1.5px;background:currentColor;flex:none}
-    #fiducial-landing h1 {font-size:clamp(33px,4.88cqi,72px);font-weight:635;letter-spacing:-.053em;line-height:1.08;margin:17px 0 18px}
-    #fiducial-landing .fl-highlight {display:block;color:var(--fp-blue)}
-    #fiducial-landing .fl-deck {font-size:clamp(15px,1.66cqi,20px);color:var(--fp-copy);letter-spacing:-.011em;max-width:46ch;line-height:1.52;text-wrap:pretty}
-    #fiducial-landing .fl-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:24px;font-size:14px;font-weight:550;letter-spacing:-.01em}
-    #fiducial-landing .fl-primary {background:var(--fp-btn);color:var(--fp-on-btn);padding:0 17px;min-height:43px;gap:18px;border-radius:7px}
-    #fiducial-landing .fl-primary:hover {background:color-mix(in srgb,var(--fp-btn) 86%,var(--fp-ink));color:var(--fp-on-btn)}
-    #fiducial-landing .fl-primary svg {width:18px;height:18px}
-    #fiducial-landing .fl-secondary {min-height:42px}
-    #fiducial-landing .fl-secondary svg {color:var(--fp-blue)}
-    #fiducial-landing .fl-art {position:relative;isolation:isolate;aspect-ratio:403/344;align-self:center}
-    #fiducial-landing .fl-art::before {content:"";position:absolute;inset:-7% -10%;z-index:-1;background-image:radial-gradient(circle,var(--fp-pencil) .85px,transparent .95px);background-size:17px 17px;mask-image:radial-gradient(ellipse,#000 25%,transparent 73%)}
-    #fiducial-landing .fl-art>svg {display:block;width:100%;height:100%;overflow:visible;stroke-width:1.12;stroke:var(--fp-line);stroke-linejoin:round;stroke-linecap:round;fill:none}
-    #fiducial-landing .fl-key {position:absolute;left:80.5%;transform:translateY(-50%);font:500 clamp(11px,1.24cqi,16px)/1.12 var(--fp-mono);color:var(--fp-copy)}
-    #fiducial-landing .fl-key1 {top:17.1%}
-    #fiducial-landing .fl-key2 {top:40.35%}
-    #fiducial-landing .fl-key3 {top:63.65%}
-    #fiducial-landing .fl-story {padding-block:clamp(32px,4.3cqi,67px)}
-    #fiducial-landing h2 {font-weight:610;letter-spacing:-.04em;font-size:clamp(26px,3.25cqi,44px);line-height:1.16;text-wrap:balance;margin-top:11px}
-    #fiducial-landing .fl-preface {color:var(--fp-copy);font-size:clamp(14px,1.55cqi,18px);margin-top:10px;line-height:1.5;max-width:75ch;text-wrap:pretty}
-    #fiducial-landing .fp-flow {display:grid;grid-template-columns:minmax(0,1fr) 5.7cqi minmax(0,1fr) 5.7cqi minmax(0,1fr);grid-template-rows:auto auto;row-gap:10px;margin:clamp(14px,1.9cqi,26px) 0 clamp(26px,3.2cqi,40px)}
-    #fiducial-landing .fp-step {display:contents}
-    #fiducial-landing .fp-step:nth-of-type(1) {--fp-column:1;--fp-color:var(--fp-blue)}
-    #fiducial-landing .fp-step:nth-of-type(2) {--fp-column:3;--fp-color:var(--fp-amber)}
-    #fiducial-landing .fp-step:nth-of-type(3) {--fp-column:5;--fp-color:var(--fp-green)}
-    #fiducial-landing .fp-sketch {
-      display:block;grid-column:var(--fp-column);grid-row:1;width:77%;max-width:219px;align-self:center;justify-self:center;
-      color:var(--fp-color);--fp-tint:color-mix(in srgb,currentColor 14%,var(--fp-sheet));
-      --fp-medium:color-mix(in srgb,currentColor 42%,var(--fp-sheet));
-      --fp-core:color-mix(in srgb,currentColor 92%,var(--fp-ink));
-      stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;fill:none;stroke:var(--fp-line)
+    @font-face {
+      font-family: Lato;
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+      src: url("lato-700.woff2") format("woff2");
     }
-    #fiducial-landing .fp-link {align-self:center;grid-row:1;display:block;overflow:visible;width:100%;height:18px;stroke:var(--fp-line);stroke-width:1.25;fill:none}
-    #fiducial-landing .fp-link .fp-vertical {display:none}
-    #fiducial-landing .fp-detail {grid-row:2;grid-column:var(--fp-column);text-align:center}
-    #fiducial-landing .fp-detail h3 {font-size:clamp(16px,1.8cqi,22px);line-height:1.3;letter-spacing:-.024em;font-weight:610;margin-bottom:7px}
-    #fiducial-landing .fp-detail p {font-size:clamp(13.5px,1.43cqi,17px);color:var(--fp-copy);line-height:1.5;margin:0 auto;max-width:34ch;text-wrap:pretty;letter-spacing:-.007em}
-    #fiducial-landing .fl-result {display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 2.4cqi;border:1px solid var(--fp-hair);background:var(--fp-faint);border-radius:10px}
-    #fiducial-landing .fl-switch {display:flex;align-items:center;gap:2px;background:var(--fp-edge);border-radius:7px;padding:3px}
-    #fiducial-landing .fl-switch button {flex:1 0 auto;appearance:none;border:1px solid transparent;min-height:33px;padding:5px 12px;font-family:inherit;font-size:13px;letter-spacing:-.008em;line-height:1.1;font-weight:520;color:var(--fp-copy);background:none;border-radius:5px}
-    #fiducial-landing .fl-switch button:hover {color:var(--fp-ink);background:var(--fp-faint)}
-    #fiducial-landing .fl-switch button[aria-pressed="true"] {color:var(--fp-ink);border-color:var(--fp-hair);background:var(--fp-sheet);box-shadow:0 1px 2px #00173615;font-weight:600}
-    #fiducial-landing .fl-reading {display:flex;gap:8px 18px;flex:1;justify-content:space-around;align-items:center;--fl-result:var(--fp-green)}
-    #fiducial-landing [data-stage="before"] .fl-reading {--fl-result:var(--fp-amber)}
-    #fiducial-landing .fl-value {display:grid;gap:2px;line-height:1.35}
-    #fiducial-landing .fl-value span {font-size:12.5px;color:var(--fp-muted)}
-    #fiducial-landing .fl-value strong {font-size:clamp(16px,1.85cqi,21px);font-weight:570;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-    #fiducial-landing .fl-status {display:flex;align-items:center;gap:7px;color:var(--fl-result);font-size:14px;letter-spacing:-.01em;font-weight:600}
-    #fiducial-landing .fl-status svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
-    #fiducial-landing .fl-end {display:flex;align-items:center;justify-content:space-between;gap:5cqi;padding-block:clamp(26px,3.75cqi,48px);border-top:1px solid var(--fp-hair)}
-    #fiducial-landing .fl-end h2 {font-size:clamp(23px,2.7cqi,33px);margin:0 0 9px}
-    #fiducial-landing .fl-end p {color:var(--fp-copy);font-size:clamp(14px,1.48cqi,18px);max-width:73ch;text-wrap:pretty}
-    #fiducial-landing .fl-end a {font-size:14px;font-weight:550;color:var(--fp-blue);flex:none;min-height:42px}
-    #fiducial-landing .fl-end a:hover {text-decoration:underline;text-underline-offset:4px}
-    #fiducial-landing .fl-foot {background:var(--fp-faint);display:flex;justify-content:space-between;align-items:center;min-height:65px;border-top:1px solid var(--fp-hair);color:var(--fp-muted)}
-    #fiducial-landing .fl-foot .fl-brand {font-size:16px;gap:7px;font-weight:600;color:var(--fp-copy)}
-    #fiducial-landing .fl-foot .fl-brand svg {width:21px;height:21px;color:inherit}
-    #fiducial-landing .fl-foot .fl-links {font-size:13px}
-    @container (max-width:825px) {
-      #fiducial-landing .fl-frame {padding-inline:4.4cqi}
-      #fiducial-landing .fl-switch button {padding-inline:10px}
-      #fiducial-landing .fl-result {gap:12px}
-      #fiducial-landing .fl-actions {gap:8px 16px}
-      #fiducial-landing .fp-sketch {width:85%}
-      #fiducial-landing .fl-hero {grid-template-columns:1.2fr 1fr}
-      #fiducial-landing .fl-intro {padding-block:10px}
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      src: url("ibm-plex-mono-400.woff2") format("woff2");
     }
-    @container (max-width:690px) {
-      #fiducial-landing .fl-frame {padding-inline:5.6cqi}
-      #fiducial-landing .fl-hero {display:flex;flex-direction:column;align-items:stretch;gap:15px;padding-block:32px 20px}
-      #fiducial-landing .fl-intro {padding:0}
-      #fiducial-landing h1 {font-size:clamp(26px,8.8cqi,50px);line-height:1.1;margin:14px 0}
-      #fiducial-landing .fl-deck {font-size:clamp(15px,3.35cqi,17px);max-width:56ch}
-      #fiducial-landing .fl-art {width:min(90%,345px)}
-      #fiducial-landing .fl-actions {margin-top:19px}
-      #fiducial-landing .fl-result {display:grid;grid-template-columns:minmax(0,1fr);gap:17px;padding:18px}
-      #fiducial-landing .fl-switch {justify-self:center;width:min(100%,260px)}
-      #fiducial-landing .fl-reading {gap:13px}
-      #fiducial-landing .fl-end {display:grid;gap:9px;padding-bottom:18px}
-      #fiducial-landing .fl-nav {min-height:60px}
-      #fiducial-landing .fl-brand {font-size:21px;gap:7px}
-      #fiducial-landing .fl-brand svg {width:28px;height:28px}
-      #fiducial-landing .fl-links {font-size:13px;gap:3.4cqi}
-      #fiducial-landing .fl-links .fl-source {border:0;padding:0;gap:4px}
+
+    :root {
+      color-scheme: light dark;
+      --ink: #181818;
+      --paper: #fff;
+      --soft: #eee;
+      --rule: #aaa;
+      --green: #12674f;
     }
-    @container (max-width:625px) {
-      #fiducial-landing .fp-flow {display:flex;flex-direction:column;gap:0;margin:24px 0}
-      #fiducial-landing .fp-step {display:grid;grid-template-columns:38% minmax(0,1fr);gap:4.3cqi;align-items:center}
-      #fiducial-landing .fp-detail {grid-column:2;grid-row:1;text-align:left}
-      #fiducial-landing .fp-sketch {grid-column:1;width:100%;max-width:165px}
-      #fiducial-landing .fp-detail p {margin:0;max-width:38ch}
-      #fiducial-landing .fp-link {height:27px;width:38%;align-self:flex-start}
-      #fiducial-landing .fp-link .fp-horizontal {display:none}
-      #fiducial-landing .fp-link .fp-vertical {display:inline}
+    @media(prefers-color-scheme:dark) {
+      :root {
+        --ink: #f3f3f3;
+        --paper: #171717;
+        --soft: #333;
+        --rule: #777;
+      }
     }
-    @container (max-width:475px) {
-      #fiducial-landing .fl-nav {flex-wrap:wrap;gap:0;padding-block:12px 8px}
-      #fiducial-landing .fl-nav .fl-links {width:100%;justify-content:space-between}
-      #fiducial-landing .fl-reading {display:grid;grid-template-columns:1fr 1fr;text-align:center}
-      #fiducial-landing .fl-status {grid-column:1/-1;justify-content:center}
-      #fiducial-landing .fl-switch {width:100%}
-      #fiducial-landing .fl-actions {font-size:13px;gap:12px}
-      #fiducial-landing .fl-primary {padding:0 13px;gap:10px}
-      #fiducial-landing .fl-nav .fl-links {gap:13px}
-      #fiducial-landing .fl-story h2 {font-size:clamp(24px,6.7cqi,30px)}
-      #fiducial-landing .fl-result {padding:15px 10px}
-      #fiducial-landing .fl-art {width:min(98%,315px)}
-      #fiducial-landing .fl-art::before {inset:-2% -5%}
-      #fiducial-landing .fl-foot .fl-links {font-size:12px}
-      #fiducial-landing .fp-step {grid-template-columns:36% minmax(0,1fr)}
-      #fiducial-landing .fp-link {width:36%}
-      #fiducial-landing .fl-kicker {font-size:10px;letter-spacing:.07em}
+    * {
+      box-sizing: border-box;
     }
-    @media (pointer:coarse) {
-      #fiducial-landing :is(.fl-switch button,.fl-links .fl-source,.fl-actions a,.fl-end a) {min-height:44px}
+    body {
+      font: 18px/1.48 Lato,sans-serif;
+      font-variant-ligatures: common-ligatures;
+      color: var(--ink);
+      background: var(--paper);
+      margin: 0;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: .2em;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+    a:focus-visible {
+      outline: 2px solid;
+      outline-offset: 4px;
+    }
+    main,footer {
+      --margin: max(6vw,(100vw - 1030px)/2);
+      margin-inline: var(--margin);
+    }
+    header,h2 {
+      margin: 0 calc(-1 * var(--margin));
+      background: var(--green);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 21px;
+    }
+    header {
+      padding-block: 27px;
+      --h: 3px;
+    }
+    header img {
+      width: 224px;
+      height: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+    header:before,header:after,h2:before,h2:after {
+      content: "";
+      flex: 1;
+      height: var(--h);
+      background: white;
+      box-shadow: 0 calc(-2.5 * var(--h)) white,0 calc(2.5 * var(--h)) white;
+    }
+    header:before,h2:before {
+      flex: 0 0 calc(var(--margin) - 21px);
+    }
+    nav,footer {
+      display: flex;
+      align-items: center;
+      gap: 1.6em;
+      font-size: 16px;
+      padding: 13px 0;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+    nav {
+      border-bottom: 1px solid var(--rule);
+    }
+    nav a:last-child,footer a:last-child {
+      margin-left: auto;
+    }
+    h1,h2,h3,p,figure {
+      margin-block: 0;
+    }
+    h1 {
+      font-size: clamp(34px,4.3vw,56px);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      max-width: 18ch;
+    }
+    h2 {
+      font-size: 24px;
+      line-height: 1.2;
+      --h: 1.6px;
+      padding-block: 12px;
+      letter-spacing: -.015em;
+    }
+    h3 {
+      font-size: 25px;
+      line-height: 1.23;
+      letter-spacing: -.02em;
+      margin-bottom: 12px;
+    }
+    section {
+      padding-block: 35px;
+      display: grid;
+      grid-template-columns: 1fr 1.14fr;
+      gap: 6%;
+      align-items: start;
+    }
+    p+p {
+      margin-top: .8em;
+    }
+    code,svg text.m {
+      font: .92em "IBM Plex Mono",monospace;
+    }
+    figure {
+      margin-inline: 0;
+    }
+    figcaption {
+      font-size: 16px;
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+    }
+    figure svg {
+      width: 100%;
+      display: block;
+      color: var(--ink);
+      margin-bottom: 15px;
+    }
+    svg text {
+      fill: currentColor;
+      font: 19px Lato;
+    }
+    svg text.m {
+      font-size: 22px;
+    }
+    aside {
+      display: flex;
+      gap: 1.4em;
+      flex-wrap: wrap;
+      font-size: 16px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    article {
+      padding: 30px 0 36px;
+      max-width: 70ch;
+    }
+    footer {
+      border-top: 2px solid;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    @media(max-width:760px) {
+      section {
+        display: block;
+        padding: 24px 0;
+      }
+      section>*+* {
+        margin-top: 22px;
+      }
+      header img {
+        width: 174px;
+      }
+      header {
+        --h: 2px;
+        padding-block: 22px;
+      }
+      header,h2 {
+        gap: 12px;
+      }
+      header:before,h2:before {
+        flex-basis: calc(var(--margin) - 12px);
+      }
+      body {
+        font-size: 17px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      nav,footer,aside {
+        font-size: 15px;
+        gap: 14px;
+      }
+      h3 {
+        font-size: 22px;
+      }
+      figure {
+        max-width: 490px;
+      }
+      svg text {
+        font-size: 21px;
+      }
+      article {
+        padding: 22px 0;
+      }
+    }
+    h2 span {
+      min-width: 0;
+      text-wrap: balance;
+    }
+    h2:after {
+      min-width: 4vw;
+    }
+    figure svg text.role {
+      font-weight: 700;
+      font-size: 21px;
+    }
+    .refs {
+      display: grid;
+      grid-template-columns: 1fr 1.14fr;
+      gap: 13px 6%;
+      padding: 28px 0 34px;
+    }
+    p {
+      text-wrap: pretty;
+    }
+    figcaption code {
+      white-space: nowrap;
+    }
+    @media(max-width:760px) {
+      .refs {
+        grid-template-columns: 1fr;
+      }
+      figure svg text {
+        font-size: 20px;
+      }
+      h1 {
+        font-size: clamp(27px,8.6vw,42px);
+      }
     }
   </style>
 </head>
 <body>
-<div id="fiducial-landing" aria-label="Fiducial">
-  <svg class="fp-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <marker id="fp-tip" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10">
-        <path d="M1 1L8 5 1 9" fill="none" stroke="var(--fp-line)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-      </marker>
-      <g id="fp-registration" fill="none" stroke="currentColor" stroke-width="1.35">
-        <path d="M-14 0h7m14 0h7M0-14v7m0 14v7"/>
-        <circle r="10"/><circle r="3.7" fill="currentColor" stroke="none"/>
-      </g>
-      <g id="fp-page">
-        <path d="M0 124h108l2 4H2Z M108 0l2 4v124l-2-4Z" fill="var(--fp-edge)"/>
-        <rect width="108" height="124" rx="1.8" fill="var(--fp-sheet)"/>
-        <path d="M10 11h9m-9 0v9m88 0v-9h-9M10 104v9h9m70 0h9v-9" stroke="var(--fp-pencil)"/>
-      </g>
-      <g id="fp-file">
-        <use href="#fp-page"/>
-        <path d="M22 19h37" stroke="var(--fp-core)" stroke-width="4"/>
-        <path d="M22 32h62M22 40h39M22 53h55M22 61h67M22 69h39M22 83h65M22 91h54M22 99h30" stroke="var(--fp-pencil)" stroke-width="3"/>
-        <use href="#fp-registration" transform="translate(84 20) scale(.58)"/>
-      </g>
-      <g id="fp-check">
-        <circle r="6.7" fill="var(--fp-tint)" stroke="var(--fp-core)"/>
-        <path d="M-3.2 0l2.1 2.1 4-4.8" stroke="var(--fp-core)" stroke-width="1.9"/>
-        <path d="M15 0h51" stroke="var(--fp-line)" stroke-width="2"/>
-      </g>
-      <g id="fp-tests">
-        <use href="#fp-page"/>
-        <rect x="15" y="17" width="77" height="13" fill="var(--fp-tint)" stroke="none"/>
-        <path d="M21 23.5h39" stroke="var(--fp-core)" stroke-width="3"/>
-        <use href="#fp-check" x="22" y="46"/><use href="#fp-check" x="22" y="65"/>
-        <use href="#fp-check" x="22" y="84"/><use href="#fp-check" x="22" y="103"/>
-      </g>
-      <g id="fp-shade" stroke="var(--fp-pencil)" stroke-width="1">
-        <path d="M26 85l47-27m-44 34l59-34m-54 40 69-40m-60 43 75-43m-66 47 80-46m-70 50 79-46m-68 49 80-46m-70 50 79-46m-68 50 78-45m-68 49 77-44m-65 47 68-39m-56 42 46-26m-35 29 27-15"/>
-      </g>
-      <g id="fp-requirement">
-        <use href="#fp-shade"/>
-        <g transform="matrix(1 .25 -.55 .68 80 17)">
-          <use href="#fp-file"/>
-          <rect x="13" y="48" width="84" height="27" fill="var(--fp-sheet)" stroke="none"/>
-          <rect x="13" y="48" width="84" height="27" fill="var(--fp-tint)" stroke="var(--fp-core)"/>
-          <path d="M22 57h63m-63 9h39" stroke="var(--fp-core)" stroke-width="2.6"/>
-          <path d="M91 48h19v27H91l7-13Z" stroke="var(--fp-core)" fill="var(--fp-medium)"/>
-        </g>
-      </g>
-      <g id="fp-inspect">
-        <use href="#fp-shade"/>
-        <g transform="matrix(.92 .23 -.51 .64 83 22)"><use href="#fp-page"/></g>
-        <g transform="matrix(.92 .23 -.51 .64 76 10)"><use href="#fp-tests"/></g>
-        <path d="M123 85l34 35q7 3 10-4l-36-37Z" fill="var(--fp-medium)" stroke="var(--fp-core)"/>
-        <circle cx="109" cy="63" r="34" fill="var(--fp-sheet)" stroke="var(--fp-core)" stroke-width="1.6"/>
-        <circle cx="109" cy="63" r="29" fill="var(--fp-tint)" stroke="var(--fp-medium)"/>
-        <path d="M94 49h28m-28 28h28" stroke="var(--fp-line)" stroke-width="2"/>
-        <path d="M87 57h44v12H87Z" stroke="var(--fp-core)" stroke-width="1.6" stroke-dasharray="3 3"/>
-      </g>
-      <g id="fp-contact">
-        <path d="M0 68h111l2 4H2Z M111 0l2 4v68l-2-4Z" fill="var(--fp-edge)"/>
-        <rect width="111" height="68" rx="4" fill="var(--fp-sheet)"/>
-        <circle cx="24" cy="23" r="9" fill="var(--fp-edge)"/>
-        <path d="M10 46a14 11 0 0 1 28 0Z" fill="var(--fp-edge)"/>
-        <path d="M48 21h48M48 30h34" stroke="var(--fp-line)" stroke-width="2.3"/>
-      </g>
-      <g id="fp-contacts">
-        <use href="#fp-shade"/>
-        <g transform="matrix(1 .25 -.55 .68 75 4)">
-          <use href="#fp-contact"/>
-          <path d="M48 44h48" stroke="var(--fp-pencil)" stroke-width="5"/>
-          <path d="M18 56h76" stroke="var(--fp-pencil)" stroke-dasharray="2 4"/>
-        </g>
-        <g transform="matrix(1 .25 -.55 .68 50 63)">
-          <use href="#fp-contact"/>
-          <path d="M48 45h4m7 0h4m7 0h4m7 0h4m7 0h4" stroke="var(--fp-core)" stroke-width="6" stroke-linecap="square"/>
-          <path d="M0 58h111V68H0Z" stroke="none" fill="var(--fp-medium)"/>
-        </g>
-      </g>
-      <g id="fl-out"><path d="M4 12 12 4M4.5 4H12v7.5"/></g>
-      <g id="fl-plate">
-        <path d="M0 126H184l2.6 5H2.6Z M184 0l2.6 5v126l-2.6-5Z" fill="var(--fp-edge)"/>
-        <rect width="184" height="126" rx="2" fill="var(--fp-sheet)"/>
-        <path d="M9 18V9h9m148 0h9v9M9 108v9h9m148 0h9v-9" stroke="var(--fp-pencil)" stroke-width="1.2"/>
-      </g>
-      <g id="fl-plate-tick" stroke="currentColor">
-        <rect x="-6.8" y="-6.8" width="13.6" height="13.6" rx="2" fill="color-mix(in srgb,currentColor 10%,var(--fp-sheet))" stroke-width="1.35"/>
-        <path d="M-3-1l2.5 3 5.5-6" stroke-width="2.2"/>
-      </g>
-      <g id="fl-cap" stroke="var(--fp-line)">
-        <path d="M-6 0H6M0-6V6"/>
-      </g>
-      <g id="fl-leader" stroke="currentColor">
-        <path d="M273 80h21l18-21h5" stroke-width="1.2"/>
-        <circle cx="273" cy="80" r="3.1" fill="currentColor" stroke="var(--fp-sheet)" stroke-width="1"/>
-      </g>
-      <pattern id="fl-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
-        <path d="M-1 4l5-5M1 7l6-6" stroke="var(--fp-pencil)" stroke-width=".85"/>
-      </pattern>
-    </defs>
-  </svg>
-  <header class="fl-nav fl-frame">
-    <div class="fl-brand"><svg viewBox="-16 -16 32 32" aria-hidden="true"><use href="#fp-registration"/></svg>Fiducial</div>
-    <nav class="fl-links" aria-label="Project">
-      <a class="fl-docs" href="https://github.com/davepierceops/fiducial/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a>
-      <a href="https://github.com/davepierceops/fiducial/blob/main/ROADMAP.md#fiducial-roadmap" target="_blank" rel="noopener noreferrer">Roadmap</a>
-      <a class="fl-source" href="https://github.com/davepierceops/fiducial" target="_blank" rel="noopener noreferrer">GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#fl-out"/></svg></a>
-    </nav>
+<main>
+  <header>
+    <img src="fiducial.svg" alt="fiducial" width="224" height="58">
   </header>
-  <main>
-    <section class="fl-hero fl-frame" aria-label="Opening message">
-      <div class="fl-intro">
-        <div class="fl-kicker">For Codex and Claude Code</div>
-        <h1><span id="fl-first">The tests passed.</span><span class="fl-highlight">What did they prove?</span></h1>
-        <p class="fl-deck">Fiducial gives AI coding agents a shared set of engineering rules. A separate agent checks the code and tests against your spec, so you can see what’s covered and what’s still at risk.</p>
-        <div class="fl-actions">
-          <a class="fl-primary" href="https://github.com/davepierceops/fiducial/blob/main/README.md#adopt-into-a-repository" target="_blank" rel="noopener noreferrer">Get started<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13m-5-5 5 5-5 5"/></svg></a>
-          <a class="fl-secondary" href="https://github.com/davepierceops/fiducial/blob/main/process/release.md" target="_blank" rel="noopener noreferrer">Release process<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#fl-out"/></svg></a>
-        </div>
-      </div>
-      <div class="fl-art" role="img" aria-label="Three aligned sheets. The original spec, the tests, and the independent review share one reference point.">
-        <svg viewBox="0 0 403 344" aria-hidden="true">
-          <g stroke="var(--fp-pencil)" stroke-width=".92">
-            <path d="M36 62v228M220 93v242M294 39v211M110 5v220" stroke-dasharray="3 5"/>
-            <path d="M16 101 248 159M16 181 248 239M16 261 248 319M87 14 319 72M87 94 319 152M87 174 319 232" stroke-dasharray="3 5"/>
-          </g>
-          <use href="#fl-cap" x="36" y="26"/><use href="#fl-cap" x="377" y="26"/>
-          <use href="#fl-cap" x="36" y="317"/><use href="#fl-cap" x="377" y="317"/>
-          <path d="M38 282 111 196 295 242 221 328Z" fill="url(#fl-hatch)" stroke="none"/>
-          <g transform="matrix(1 .25 -.59 .68 110 180)" color="var(--fp-green)">
-            <use href="#fl-plate"/>
-            <path d="M20 39h145M20 54h106" stroke="var(--fp-pencil)" stroke-width="2.2"/>
-            <rect x="19" y="66" width="146" height="39" rx="3" fill="color-mix(in srgb,currentColor 10%,var(--fp-sheet))" stroke="currentColor"/>
-            <circle cx="41" cy="85.5" r="12" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M35 85l4 5 9-10" stroke="currentColor" stroke-width="3.3"/>
-            <path d="M63 81h72" stroke="currentColor" stroke-width="3.4"/>
-            <path d="M63 91h45" stroke="var(--fp-line)" stroke-width="2.5"/>
-          </g>
-          <use href="#fl-leader" y="160" color="var(--fp-green)"/>
-          <g transform="matrix(1 .25 -.59 .68 110 100)" color="var(--fp-amber)">
-            <use href="#fl-plate"/>
-            <path d="M20 21H90" stroke="currentColor" stroke-width="3"/>
-            <path d="M26 35h129M26 46h46m12 0h55" stroke="var(--fp-pencil)" stroke-width="3"/>
-            <use href="#fl-plate-tick" x="29" y="63"/>
-            <use href="#fl-plate-tick" x="29" y="84"/>
-            <use href="#fl-plate-tick" x="29" y="105"/>
-            <path d="M46 63h70m-70 21h90m-90 21h60" stroke="var(--fp-line)" stroke-width="2.7"/>
-            <path d="M147 60h14m-14 21h14m-14 21h14" stroke="currentColor" stroke-width="2.4"/>
-          </g>
-          <use href="#fl-leader" y="80" color="var(--fp-amber)"/>
-          <g transform="matrix(1 .25 -.59 .68 110 20)" color="var(--fp-blue)">
-            <use href="#fl-plate"/>
-            <path d="M20 23h59" stroke="currentColor" stroke-width="5"/>
-            <path d="M20 36h91m-91 10h64m-64 50h132m-132 9h83" stroke="var(--fp-pencil)" stroke-width="3.2"/>
-            <use href="#fp-registration" transform="translate(146 30) scale(1.07)"/>
-            <rect x="17" y="56" width="148" height="29" rx="2" fill="color-mix(in srgb,currentColor 14%,var(--fp-sheet))" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M27 66h106M27 75h79" stroke="currentColor" stroke-width="3.3"/>
-            <path d="M151 56h34v29h-34l9-14Z" fill="color-mix(in srgb,currentColor 35%,var(--fp-sheet))" stroke="currentColor" stroke-width="1.4"/>
-          </g>
-          <use href="#fl-leader" color="var(--fp-blue)"/>
-          <path d="M36 110v72m0 8v72m184-106v71m0 10v72m74-159v73m0-153v73" stroke="var(--fp-line)" stroke-dasharray="2 5"/>
-          <g color="var(--fp-blue)">
-            <circle cx="36" cy="106" r="2.4" stroke="currentColor" fill="var(--fp-sheet)"/>
-            <circle cx="220" cy="152" r="2.4" stroke="currentColor" fill="var(--fp-sheet)"/>
-          </g>
-          <g color="var(--fp-amber)">
-            <circle cx="36" cy="186" r="2.4" stroke="currentColor" fill="var(--fp-sheet)"/>
-            <circle cx="220" cy="232" r="2.4" stroke="currentColor" fill="var(--fp-sheet)"/>
-          </g>
-          <g color="var(--fp-green)">
-            <circle cx="36" cy="266" r="2.4" stroke="currentColor" fill="var(--fp-sheet)"/>
-            <circle cx="220" cy="312" r="2.4" stroke="currentColor" fill="var(--fp-sheet)"/>
-          </g>
-        </svg>
-        <span class="fl-key fl-key1">Spec</span>
-        <span class="fl-key fl-key2">Tests</span>
-        <span class="fl-key fl-key3">Review</span>
-      </div>
-    </section>
-    <section class="fl-story fl-frame" aria-labelledby="fl-story-title">
-      <div class="fl-kicker">In practice &nbsp;/&nbsp; CRM follow-ups</div>
-      <h2 id="fl-story-title">Five extra reminders, caught before merge.</h2>
-      <p class="fl-preface">Two agents worked from the same incomplete plan. One wrote the tests. The other wrote code that passed them.</p>
-      <div class="fp-flow">
-        <div class="fp-step">
-          <svg class="fp-sketch" viewBox="0 -3 196 151" aria-hidden="true"><use href="#fp-requirement"/></svg>
-          <div class="fp-detail"><h3>The original rule</h3><p>When a deal closes, create follow-up reminders only for active contacts.</p></div>
-        </div>
-        <svg class="fp-link" aria-hidden="true"><line class="fp-horizontal" x1="-32%" x2="132%" y1="50%" y2="50%" marker-end="url(#fp-tip)"/><line class="fp-vertical" x1="50%" x2="50%" y1="0" y2="95%" marker-end="url(#fp-tip)"/></svg>
-        <div class="fp-step">
-          <svg class="fp-sketch" viewBox="0 -3 196 151" aria-hidden="true"><use href="#fp-inspect"/></svg>
-          <div class="fp-detail"><h3>Independent review</h3><p>A third agent checked the original spec and found that the code created reminders for archived contacts too.</p></div>
-        </div>
-        <svg class="fp-link" aria-hidden="true"><line class="fp-horizontal" x1="-32%" x2="132%" y1="50%" y2="50%" marker-end="url(#fp-tip)"/><line class="fp-vertical" x1="50%" x2="50%" y1="0" y2="95%" marker-end="url(#fp-tip)"/></svg>
-        <div class="fp-step">
-          <svg class="fp-sketch" viewBox="0 -3 196 151" aria-hidden="true"><use href="#fp-contacts"/></svg>
-          <div class="fp-detail"><h3>A new regression test</h3><p>The test puts one active and one archived contact on the same deal. It failed before the fix and passed afterward.</p></div>
-        </div>
-      </div>
-      <div class="fl-result" data-stage="after">
-        <div class="fl-switch" role="group" aria-label="Compare the regression test results">
-          <button type="button" data-phase="before" aria-pressed="false">Before the fix</button>
-          <button type="button" data-phase="after" aria-pressed="true">After the fix</button>
-        </div>
-        <div class="fl-reading" aria-live="polite" aria-atomic="true">
-          <div class="fl-value"><span>Active contact</span><strong>5 reminders</strong></div>
-          <div class="fl-value"><span>Archived contact</span><strong id="fl-archived">0 reminders</strong></div>
-          <div class="fl-status"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path id="fl-checkmark" d="M6.5 11l3 3 6-6"/></svg><span id="fl-verdict">Test passed</span></div>
-        </div>
-      </div>
-    </section>
-    <section class="fl-end fl-frame" aria-labelledby="fl-control">
-      <div>
-        <h2 id="fl-control">You decide what ships.</h2>
-        <p>Your team sets the release rules for each repository. You decide how much weight to give Fiducial’s recommendation and which changes, if any, need human approval.</p>
-      </div>
-      <a href="https://github.com/davepierceops/fiducial/blob/main/ROADMAP.md#fiducial-roadmap" target="_blank" rel="noopener noreferrer">Explore the roadmap<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#fl-out"/></svg></a>
-    </section>
-  </main>
-  <footer class="fl-frame fl-foot">
-    <div class="fl-brand"><svg viewBox="-16 -16 32 32" aria-hidden="true"><use href="#fp-registration"/></svg>Fiducial</div>
-    <nav class="fl-links" aria-label="Contribute">
-      <a href="https://github.com/davepierceops/fiducial/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-      <a href="https://github.com/davepierceops/fiducial/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
-      <a href="https://github.com/davepierceops/fiducial" target="_blank" rel="noopener noreferrer">GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#fl-out"/></svg></a>
-    </nav>
-  </footer>
-</div>
-<script>
-(() => {
-  const root = document.getElementById("fiducial-landing");
-  const result = root.querySelector(".fl-result");
-  const buttons = root.querySelectorAll("[data-phase]");
 
-  function showPhase(phase) {
-    const before = phase === "before";
-    result.dataset.stage = before ? "before" : "after";
-    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.phase === result.dataset.stage)));
-    root.querySelector("#fl-archived").textContent = before ? "5 reminders" : "0 reminders";
-    root.querySelector("#fl-verdict").textContent = before ? "Test failed" : "Test passed";
-    root.querySelector("#fl-checkmark").setAttribute("d", before ? "M8 8l6 6M14 8l-6 6" : "M6.5 11l3 3 6-6");
-  }
+  <nav>
+    <a href="https://github.com/davepierceops/fiducial#readme">README</a>
+    <a href="https://github.com/davepierceops/fiducial/blob/main/ROADMAP.md">Roadmap</a>
+    <a href="https://github.com/davepierceops/fiducial/issues">Issues</a>
+    <a href="https://github.com/davepierceops/fiducial">GitHub ↗</a>
+  </nav>
+  <section>
+    <h1>The tests passed.<br>What did they prove?</h1>
+    <div>
+      <p>fiducial is a set of engineering rules for AI coding agents. You describe what you want. Agents help you turn that into a specification and tests you can review together.</p>
+      <p>After implementation, two agents independently review the work. One checks the code and tests against the spec. The other asks what could still go wrong even if every test passes.</p>
+    </div>
+  </section>
 
-  buttons.forEach(button => button.addEventListener("click", () => showPhase(button.dataset.phase)));
-})();
-</script>
+  <h2>Why I built fiducial</h2>
+  <section>
+    <div>
+      <p>How do I give an agent all the context it needs, keep it accurate and consistent, and avoid paying for the rest? And once it’s done, how do I know it built what I asked for?</p>
+    </div>
+    <div>
+      <p>I built fiducial to understand those problems well enough to recognize a good solution when I saw one.</p>
+      <p>I have no particular reason to believe that solution will be mine.</p>
+      <p>I’ll keep looking for better ways to do what fiducial does. If I find one, I’ll use it. If I don’t, I’ll probably use fiducial for the rest of my life.</p>
+      <p><strong>Dave Pierce</strong></p>
+    </div>
+  </section>
+
+  <h2><span>I was wrong about spec-driven development</span></h2>
+  <section>
+    <div>
+      <p>Three years ago, if you’d suggested spec-driven development to me, I’d have made some snarky remark about how much waterfall sucked.</p>
+      <p>We worked that way early in my career. It did suck.</p>
+      <p>The reason we moved from waterfall to agile was that it took too long to iterate. We’d finalize a spec and the users wouldn’t see any results for months, sometimes a year or more.</p>
+      <p>Back then, there was no way to dramatically increase the speed at which we wrote code. So the only way we could shorten the iteration cycle was to dramatically reduce the scope. That’s what agile was all about. Breaking the work down into small enough pieces that we could iterate really fast and show users progress every day.</p>
+    </div>
+    <div>
+      <p>Once you’re doing that at speed, the spec just kind of falls by the wayside. And that puts the onus on the people writing the code to identify and resolve ambiguities in the spec, which worked well enough when you had the right humans. But if we want AI agents to write the code, we can’t do that. They need a good spec.</p>
+      <p>So my first thought is, well, that’s a problem. Now our iteration time is going to go way up. But it’s not a problem — an agent can implement a substantial spec in minutes or hours.</p>
+      <p>I’m now all in on spec-driven development, and so is fiducial.</p>
+    </div>
+  </section>
+
+  <h2><span>Writing tests is specification review</span></h2>
+  <section>
+    <div>
+      <p>We went through nine rounds of review on the spec for a tool we were building for fiducial. At that point we had a pretty substantial spec. We had yet to write a single test for it.</p>
+      <p>At that point, I called a halt to the spec reviews and asked an agent to start writing the tests. <a href="https://github.com/davepierceops/fiducial/blob/main/retros/retro-20260824T160000.md">First time through</a>, it came back with eight findings. Three of them required design decisions we hadn’t made in nine rounds of review.</p>
+      <p>For instance, how was an agent supposed to tell the difference between “there’s nothing to commit” and “a repository hook rejected your commit”? We’d given both failures <a href="https://github.com/davepierceops/fiducial/blob/main/docs/cycles/bin-land-converge-3-20260824T041500Z.md#L53-L59">the same label</a>. In one case the agent needs to check what it staged. In the other it needs to find out why the hook said no.</p>
+      <p>I know it was nine rounds because we’d had the foresight to build a retrospective skill into fiducial. At the time, we were writing a retro after every session and keeping them in the repo.</p>
+      <p>Which came in handy <a href="https://github.com/davepierceops/fiducial/blob/main/retros/retro-20260831T000000.md">a week later</a>. I described the process I remembered from the retros. We’d kept the spec open while we wrote the tests. Our documented process still said to finish the spec first.</p>
+      <p>We tried it again on another tool. Then we <a href="https://github.com/davepierceops/fiducial/blob/main/retros/retro-20260902T233000Z.md">changed the process</a>. Now we write the spec and the tests together and approve them together.</p>
+      <p>Once we’d implemented the tool, we deliberately introduced nine defects to see whether our tests would catch them.</p>
+      <p>They caught eight.</p>
+      <p>We had an agent write a test for the ninth, reintroduced the defect and verified that the new test caught it.</p>
+      <p>Apparently, we needed to test the tests.</p>
+      <p><small><a href="https://github.com/davepierceops/fiducial/pull/207">PR #207</a> closed that gap. <a href="https://github.com/davepierceops/fiducial/issues/470">Issue #470</a> is our open proposal to make mutation testing part of the definition of done.</small></p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 480 338" role="img" aria-labelledby="loopTitle loopDesc">
+        <title id="loopTitle">How the spec and tests evolve together</title>
+        <desc id="loopDesc">The Chief of Staff agent mediates between the spec writer and test designer. Humans resolve open requirements and tradeoffs. Independent review precedes the human decision on the spec and tests.</desc>
+        <defs><marker id="head" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path fill="currentColor" d="M0 0L7 3.5 0 7Z"/></marker></defs>
+        <g stroke="currentColor" fill="none" stroke-width="1.6">
+          <path d="M3 5H213V79H3Z M267 5H477V79H267Z"/>
+          <path marker-start="url(#head)" marker-end="url(#head)" d="M108 83V106H193V128"/>
+          <path marker-start="url(#head)" marker-end="url(#head)" d="M372 83V106H287V128"/>
+          <path d="M145 132H335V180H145Z" fill="var(--soft)"/>
+          <path d="M3 229H477" stroke-dasharray="1 6" stroke-width="2.4" stroke-linecap="round"/>
+          <path marker-start="url(#head)" marker-end="url(#head)" d="M240 184V284"/>
+          <path d="M3 288H477V335H3Z" fill="currentColor"/>
+          <path marker-end="url(#head)" d="M12 216V193"/>
+          <path marker-end="url(#head)" d="M12 242V265"/>
+        </g>
+        <g text-anchor="middle">
+          <text class="role" x="108" y="35">Spec writer</text>
+          <text x="108" y="61">Revises the spec</text>
+          <text class="role" x="372" y="35">Test designer</text>
+          <text x="372" y="61">Revises the tests</text>
+          <text class="role" x="240" y="163">Chief of Staff</text>
+          <g text-anchor="start" class="labels" style="font-weight:bold">
+            <text style="font-weight:bold" x="29" y="212">Agents</text>
+            <text style="font-weight:bold" x="29" y="260">Humans</text>
+          </g>
+          <text class="role" x="240" y="319" style="fill:var(--paper)">Resolve requirements and tradeoffs</text>
+        </g>
+      </svg>
+      <figcaption><code>Fig. 1</code> &nbsp; The Chief of Staff routes questions between the spec writer and the test designer. We review the pair for agreement in both directions. Every testable claim needs a test, and every test needs a basis in the spec.</figcaption>
+    </figure>
+  </section>
+
+  <h2>Explore the work</h2>
+  <div class="refs">
+    <a href="https://github.com/davepierceops/fiducial/blob/main/rules/R1473.md">How we check coverage</a>
+    <a href="https://github.com/davepierceops/fiducial/blob/main/rules/R0166.md">What stays with the human</a>
+    <a href="https://github.com/davepierceops/fiducial/blob/main/process/change-flow.md">Review and approval</a>
+    <a href="https://github.com/davepierceops/fiducial/blob/main/decisions/log.md#dec-000360--convergence-is-the-standard-change-flow-converging-is-a-status">Why tests come before agreement</a>
+    <a href="https://github.com/davepierceops/fiducial/blob/main/decisions/log.md#dec-000440--a-test-designer-edits-tests-only-a-spec-writer-edits-specs-only">Why the writers edit separate files</a>
+    <a href="https://github.com/davepierceops/fiducial/blob/main/ROADMAP.md">Project roadmap</a>
+  </div>
+</main>
+
+<footer>
+  <a href="https://github.com/davepierceops/fiducial">Source on GitHub</a>
+  <a href="https://github.com/davepierceops/fiducial/blob/main/LICENSE">License</a>
+  <a href="#">Back to top ↑</a>
+</footer>
 </body>
 </html>

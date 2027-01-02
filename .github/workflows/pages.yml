@@ -30,7 +30,9 @@ jobs:
         run: |
           test -d site && test ! -L site
           mkdir _site
-          for source in site/index.html site/favicon.svg; do
+          for source in site/index.html site/favicon.svg site/fiducial.svg \
+            site/lato-400.woff2 site/lato-700.woff2 site/ibm-plex-mono-400.woff2 \
+            site/lato-LICENSE.txt site/ibm-plex-mono-LICENSE.txt; do
             test -f "$source" && test ! -L "$source"
             install -m 644 "$source" _site/
           done
