@@ -44,6 +44,18 @@ primary when the SRE-focused methodology work is public.
   — is his rhythm. When cutting for budget, keep the first and last; the middle
   is the candidate.
 
+## Dictation
+
+When Dave dictates a substantially complete argument, his preferred first
+draft is a light edit of that telling. Keep his wording, the order he reasons
+things through, and who’s speaking. Cut false starts, transcription errors,
+and repetition that does no work. Leave the humor and structure he supplied
+alone. Show him the whole edited passage so he can hear how it reads.
+
+If successive rewrites get the argument right but lose his voice, go back
+to the original dictation. A spoken brief or an explicit request for a
+rewrite calls for a fresh draft.
+
 ## Profanity
 
 Rare, and each use earns its place. Day-to-day heat comes from the rhythm and
