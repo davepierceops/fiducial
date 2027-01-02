@@ -11,7 +11,7 @@ The completion standard is [R0509]; verification is governed by the
 verification and verification-boundaries rows and the verification-checklists
 skill (apply its role-specific sections and explicitly invoke it for relevant
 subagents), and the gate by
-`process/gate.md` [R0534, R0535].
+$gate (.agents/skills/gate/SKILL.md) [R0534, R0535].
 
 Assess release readiness in the package's readiness section, referencing its
 existing evidence instead of copying it. Supply the user-visible behavior and
@@ -32,7 +32,7 @@ Test plan: <selected tests; spec-close review artifact>
 Implementation summary: <what changed>
 Test results: <commands run; skipped tests; evidence-sufficiency recommendation>
 Verification boundary status and updates: <status, changes and evidence>
-SLO status and error budget consumption: <affected Top K user journeys>
+SLO status and error budget consumption: <affected Top K journeys where the spec has Production SLOs; otherwise N/A>
 Review findings: <artifacts and dispositions>
 Known gaps: <explicit gaps>
 Operational notes: <operating implications>
@@ -41,7 +41,7 @@ Human gate: <issue reference where consequential; otherwise N/A>
 ## Release readiness
 
 User-visible behavior: <release-specific account>
-Live/browser verification status: <where relevant; otherwise N/A>
+Live/browser verification status: <where relevant; otherwise N/A>. Probe: <cite the latest probe report for this repository and each harness under fiducial `adoptions/`, or state that none was run. For each report give the Fiducial source SHA from its context marker or “not shown” if hidden. The probed repository's HEAD is separate.>
 Operational risks: <from the evidence>
 Rollback or mitigation path: <release-specific path>
 Release recommendation and human decision points: <recommendation; points needing a ruling>

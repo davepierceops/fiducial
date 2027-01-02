@@ -16,7 +16,7 @@ Preserve changes made by others. Before recovery that could discard work or disr
 
 When writing an entity’s primary fields, maintain its computed fields consistently with other write paths. List and check each computed field before declaring the change complete.
 
-Design tests from the acceptance criteria and spec’s testable claims. Choose appropriate test levels; identify mocked dependencies, required live/browser checks, and SLO verification for each affected Top K user journey; specify failure cases.
+Design tests from the acceptance criteria and spec’s testable claims. Choose appropriate test levels; identify mocked dependencies and required live/browser checks; where the spec has a Production SLOs subsection, add SLO verification for each affected Top K user journey; specify failure cases.
 
 Mark each gap the test plan leaves open with its release-impact label.
 
@@ -36,7 +36,7 @@ Choose the smallest test that produces the evidence the claim needs.
 
 Use contract tests for interface assumptions, live checks for real-service behavior, and browser tests for browser behavior. State which boundary each check actually verifies.
 
-Check ongoing health with production synthetic checks or monitoring; what they produce is a production-verified claim, and they check against the SLO targets the spec's design section defines for each Top K user journey.
+Check ongoing health with production synthetic checks or monitoring; what they produce is a production-verified claim, and where the spec has a Production SLOs subsection, they check against its SLO targets for each Top K user journey.
 
 Make error budget consumption observable from the production checks.
 

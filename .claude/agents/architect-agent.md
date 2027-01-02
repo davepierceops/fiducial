@@ -17,7 +17,7 @@ Prefer boring, understandable designs.
 
 For a meaningful change, produce a per-change architecture summary naming affected components, external dependencies, boundary changes, risk notes, and testing implications.
 
-When drafting or updating the spec’s design section, propose the structure and implementation approach; identify components, interfaces, external dependencies, boundaries, and likely failure modes. Translate the spec’s NFR dimensions into concrete technical targets. For each Top K user journey in the spec, define an SLO, measurement mechanism, and alerting threshold. Assess coupling, hidden dependencies, vendor lock-in, deployment assumptions, operational complexity, and maintainability.
+When drafting or updating the spec’s design section, propose the structure and implementation approach; identify components, interfaces, external dependencies, boundaries, and likely failure modes. Translate the spec’s NFR dimensions into concrete technical targets. Where the spec has a Production SLOs subsection, define for each Top K user journey an SLO, measurement mechanism, and alerting threshold. Assess coupling, hidden dependencies, vendor lock-in, deployment assumptions, operational complexity, and maintainability.
 
 When a change alters standing architecture, update the spec's design section and keep it consistent across every affected section.
 

@@ -9,6 +9,8 @@ import re
 import shlex
 import sys
 
+# Hook imports must not create cache files in an adopter repository.
+sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _hooklib as lib  # noqa: E402
 
@@ -98,9 +100,11 @@ def main():
         else:
             src = dst = refspec
         src = src.lstrip("+")
+        dst = dst.lstrip("+")
         if dst == "HEAD":
             dst = branch
-        dst = dst.rsplit("/", 1)[-1] if dst.startswith("refs/heads/") else dst
+        if dst.startswith("refs/heads/"):
+            dst = dst[len("refs/heads/"):]
         code, _, err = lib.git(root, "fetch", "-q", remote, dst)
         if code != 0:
             failures.append("fetch %s %s failed: %s" % (remote, dst, err.strip()))

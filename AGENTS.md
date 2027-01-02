@@ -1,5 +1,5 @@
 <!-- fiducial:begin -->
-<!-- fiducial davepierceops/fiducial @ a8d87bc95afed9f5ac8b54fe2c8863013ce10265 -->
+<!-- fiducial davepierceops/fiducial @ c60855be6b1337b7291a7c9e4cbdef1c9b61a718 -->
 
 Never let a secret value enter context. Reference that a secret exists and where it lives instead.
 
