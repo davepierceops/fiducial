@@ -91,7 +91,12 @@ generation time; a session judges the bundle's age from HEAD.
 
 ## Releasing
 
-A release is cut on the human's go at one SHA of `main` and tagged
+Once the required checks and reviews pass, a routine Fiducial release
+needs no separate approval prompt. The human authorizes publication by
+running the command below. A consequential release also requires the
+human's explicit go at the gate before publication.
+
+A release is cut at one SHA of `main` and tagged
 as `v<YYYY>.<MM>.<DD>`. It attaches README.md and every bundle in the list,
 each generated at that SHA and named `fiducial-bundle-<slug>.md`, and
 nothing else. `bin/release` generates them and prints the `gh release
