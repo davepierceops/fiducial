@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 32 32" fill="currentColor" role="img" aria-label="fiducial">
   <style>
-    svg {color:#185fbe}
-    @media (prefers-color-scheme:dark) {svg {color:#7ebaff}}
+    svg { color: #111 }
+    @media (prefers-color-scheme: dark) { svg { color: #fff } }
   </style>
   <g fill="none" stroke="currentColor" stroke-width="1.35">
     <path d="M-14 0h7m14 0h7M0-14v7m0 14v7"/>
