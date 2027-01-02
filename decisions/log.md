@@ -1445,3 +1445,8 @@ Context: #364, #446 and selected findings from #450. The independent review in `
 Date: 2027-01-01
 Decision: Dave approves the probe correction at `e254eb75d15ca12d86befe5ec97139cb5b1cb9b3` for merge together with the reviewed emitted-hook changes at `23777500ca77f9d81037054e44341a9da55c6672` for #453 and #454.
 Context: Q1 in `reviews/codex-emitted-hook-fixes-read-20270102T010813Z.md` identified a probe exemption that would hide regressions after #454. The independent read in `reviews/intake-probe-cache-check-read-20270102T010926Z.md` cleared the correction. With the existing adopter permission error disclosed, Dave answered “Yes, approve and merge both”. This covers merge only.
+
+## DEC-002010 — Publish Fiducial v2027.01.02
+Date: 2027-01-01
+Decision: Dave approved publication of v2027.01.02 at `c60855be6b1337b7291a7c9e4cbdef1c9b61a718` under #477 and ran the publication command.
+Context: Dave answered “y” after the independent review, with the root-only ownership skip, historical formatting findings and deferred live probes disclosed. GitHub reported publication on January 2 at 06:10:14 UTC (January 1 Pacific). The fetched tag and all 13 uploaded asset names, sizes and digests matched the approved release package in `docs/releases/v2027.01.02/`. This supersedes the unshipped candidate in #456. Self-adoption requires its own ruling.
