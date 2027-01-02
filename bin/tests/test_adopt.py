@@ -515,8 +515,21 @@ class AdopterProcedure(unittest.TestCase):
                 (self.trees[0] / ".claude/skills/one/SKILL.md").unlink()
                 self.assertEqual(self.plan()["writes"][".claude/skills/one/SKILL.md"]["text"], None)
                 self.addCleanup(self.restore_permissions, self.work)
-                (self.target / ".claude/skills/one").chmod(parent_mode)
-                self.assert_apply_refused_untouched(self.state())
+                review, approval = self.authorize()
+                before = self.state()
+                parent = self.target / ".claude/skills/one"
+                original_mode = parent.stat().st_mode & 0o777
+                parent.chmod(parent_mode)
+                try:
+                    proc = self.run_apply(review, approval)
+                    self.assertEqual(parent.stat().st_mode & 0o777, parent_mode,
+                                     "a refused apply must preserve the restricted directory mode")
+                finally:
+                    parent.chmod(original_mode)
+                self.assertEqual(self.state(), before, "a refused apply must leave the target as it was")
+                self.assertNotEqual(proc.returncode, 0, proc.stdout)
+                self.assertIn("adopt:", proc.stderr)
+                self.assertNotIn("Traceback", proc.stderr)
 
     def test_create_without_ancestor_permission_is_refused_before_any_write(self):
         for label, ancestor_mode in (("no write", 0o500), ("no search", 0o600)):

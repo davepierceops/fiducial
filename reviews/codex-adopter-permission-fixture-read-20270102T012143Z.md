@@ -1,0 +1,16 @@
+# Review: codex/adopter-permission-fixture — read-20270102T012143Z
+
+Verdict: ready
+Reviewed: codex/adopter-permission-fixture @ 0983ec986aa64cec473fe412429657c63c834bed
+Baseline: codex/adopter-permission-fixture @ 6b52f89
+Reviewer: independent skeptic-risk agent /root/permrisk
+Date: 2027-01-02
+Scope: Observed complete three-file delta; planned pass: skepticism, including the local filesystem verification boundary and fault-injection evidence. Observed that only the test fixture changes executable behavior. Inferred no new production security, privacy, availability, cost, dependency, or recovery exposure from this delta.
+Cross-checked: docs/plans/adopter-permission-fixture.md; bin/tests/test_adopt.py state, cleanup and run_apply helpers; SPEC.md user journeys; /private/tmp/adopter-permission-independent.py; /private/tmp/adopter-permission-baseline.jsonl; /private/tmp/adopter-permission-candidate.jsonl; /private/tmp/fiducial-candidate.bwcdll/adopt.log; verification-checklists and review-artifact skills.
+Not inspected: Full candidate suite, root execution/demotion, deployed systems, release assets, and production SLO/error-budget health. Observed module log reports 33 tests, OK with one skip; root-only ownership coverage is inferred from the test's explicit UID guard and remains unverified. Root execution is deferred to a capable runner and must not be claimed from UID 501 evidence. Told by the parent that the full suite will run on the merged release candidate: deferred release verification owned by the parent, not substituted with this review. ACLs, immutable flags and read-only filesystems remain explicitly outside the existing inline permission-bit boundary; not-material to this fixture-only repair. Browser, external-service and production-monitoring checks are not-material to this delta; no production-verified claim is made.
+Findings: none
+Verdict (skepticism): ready
+
+Observed baseline evidence: mode 0600 fails during snapshot reading before apply is invoked; mode 0500 reaches apply but misses the injected directory-mode change. Observed candidate evidence: both restrictions are present at entry to the real local apply CLI, both no-fault cases pass, and all six injected cases fail by assertions rather than fixture errors. The temporary wrapper injects protected-file writes, successful return status, or changed directory mode after the real CLI returns; it verifies assertion sensitivity, not a production mutation or exhaustive filesystem behavior.
+
+Observed implementation preserves refusal and no-traceback assertions, snapshots before restriction, checks restricted directory mode before restoration, restores in finally, and then compares file bytes/modes and directory membership. Inferred that the restoration cannot conceal the tested directory-mode mutation because its assertion precedes finally, and cannot conceal protected-file byte changes because the full readable snapshot follows it. Existing state coverage does not include ownership or every directory's mode; this delta adds the relevant parent-mode check without claiming broader metadata coverage. A failure remains visible as a test assertion/error, and fixture cleanup makes temporary directories removable. The focused evidence supports this local refusal regression; it does not establish release readiness for the entire repository.
