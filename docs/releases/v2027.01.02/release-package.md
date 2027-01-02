@@ -1,6 +1,10 @@
 # Fiducial v2027.01.02 — release candidate
 
-**Approved for human publication.** Proposed UTC tag `v2027.01.02` at [c60855b](https://github.com/davepierceops/fiducial/commit/c60855be6b1337b7291a7c9e4cbdef1c9b61a718), compared with [v2026.11.10](https://github.com/davepierceops/fiducial/releases/tag/v2026.11.10). The evidence branch is separate from the candidate. No tag, publication or self-adoption is part of preparation.
+**[Published and verified](https://github.com/davepierceops/fiducial/releases/tag/v2027.01.02)** on 2027-01-02 at 06:10:14 UTC. GitHub confirmed a public, non-prerelease release with all 13 assets uploaded. The fetched tag resolves to the approved SHA, and every asset name, size and SHA-256 digest matches the approved manifest. The publication gate is complete. Installation and live probes remain separate.
+
+## Historical preparation record
+
+Proposed UTC tag `v2027.01.02` at [c60855b](https://github.com/davepierceops/fiducial/commit/c60855be6b1337b7291a7c9e4cbdef1c9b61a718), compared with [v2026.11.10](https://github.com/davepierceops/fiducial/releases/tag/v2026.11.10). The evidence branch is separate from the candidate. No tag, publication or self-adoption is part of preparation.
 
 ## Scope and acceptance
 
