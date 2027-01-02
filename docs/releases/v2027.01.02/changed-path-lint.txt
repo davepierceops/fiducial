@@ -1,0 +1,14 @@
+reviews/fiducial-v2026.11.10-adoption-read-20261111T044500Z.md verdict-lines 2 store-lint --check verdict-lines: reviews/fiducial-v2026.11.10-adoption-read-20261111T044500Z.md:
+  - expected exactly one overall `Verdict:` line, found 0
+  - no `Verdict (<pass>)
+reviews/fiducial-v2026.11.10-adoption-report-20261111T042936Z.md verdict-lines 2 store-lint --check verdict-lines: reviews/fiducial-v2026.11.10-adoption-report-20261111T042936Z.md:
+  - expected exactly one overall `Verdict:` line, found 0
+  - no `Verdict (<pass
+reviews/generator-hook-defects-intake-read-20261111T165900Z.md verdict-lines 2 store-lint --check verdict-lines: reviews/generator-hook-defects-intake-read-20261111T165900Z.md:
+  - no `Verdict (<pass>):` line found
+reviews/generator-hook-defects-intake-reread-20261111T174753Z.md verdict-lines 2 store-lint --check verdict-lines: reviews/generator-hook-defects-intake-reread-20261111T174753Z.md:
+  - no `Verdict (<pass>):` line found
+reviews/wayfinder-fiducial-adoption-report-redacted-20261111T180953Z.md verdict-lines 2 store-lint --check verdict-lines: reviews/wayfinder-fiducial-adoption-report-redacted-20261111T180953Z.md:
+  - expected exactly one overall `Verdict:` line, found 0
+  - no `Verdict
+75 checks 43 paths

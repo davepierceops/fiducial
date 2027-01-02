@@ -1,0 +1,7 @@
+test_delete_without_parent_permission_is_refused_before_any_write (tests.test_adopt.AdopterProcedure.test_delete_without_parent_permission_is_refused_before_any_write) ... ok
+#440 E1 (#442): the runner can write an existing planned file (0666) ... skipped 'needs a root-owned file next to an unprivileged runner; ownership cases unverified'
+----------------------------------------------------------------------
+Ran 475 tests in 295.991s
+
+OK (skipped=1)
+Raw suite.log SHA256 700ac58453c34525321a5acc4ef19a21241afe8186af756eeaeabe0064cf0ec5
